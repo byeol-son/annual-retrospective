@@ -6,8 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1a2348">
 <title>우리의 연간 회고</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--night:#1a2348;--line:#46517f;--pane:#2b3665;--snow:#f3f5fb;--mist:#b9c2e2;--lamp:#ffcf7d;--a:#ffcf7d;--b:#f59ab5;color-scheme:dark}
@@ -16,8 +15,8 @@ html{background:var(--night)}
 body{margin:0;color:var(--snow);background:var(--night);font:400 16px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 main{max-width:560px;min-height:100svh;margin:0 auto;padding:22px 24px 44px;display:flex;flex-direction:column}
 h1,h2,h3,p{margin:0;font-weight:400}
-.big,.hand,textarea,input[type=text]{font-family:"Hahmlet","Noto Serif KR",serif}
-.big{font-size:clamp(26px,7.4vw,36px);line-height:1.45;font-weight:400;letter-spacing:-.035em;text-wrap:balance}
+textarea,input{font-family:inherit}
+.big{font-size:clamp(25px,6.9vw,34px);line-height:1.42;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 .soft{color:var(--mist)}
 button{font:inherit;cursor:pointer;min-height:48px;border:0;background:none;color:inherit;border-radius:0;padding:0}
 button:disabled{cursor:default}
@@ -26,7 +25,7 @@ button:disabled{cursor:default}
 .go:disabled{opacity:.5}
 .ghost{color:var(--mist);padding:8px 0}
 /* 연도 */
-.year{font-weight:200;font-size:min(41vw,232px);line-height:.86;letter-spacing:-.075em;margin:0 0 0 -.055em;font-feature-settings:"tnum" 0}
+.year{font-weight:600;font-size:min(35vw,208px);white-space:nowrap;line-height:.86;letter-spacing:-.065em;margin:0 0 0 -.05em;font-feature-settings:"tnum" 0}
 .cover{margin:18px 0 0}
 .years{display:flex;gap:22px;overflow-x:auto;margin:0 -24px;padding:0 24px}
 .years button,.years span{flex:none;font-size:17px;color:var(--mist);min-height:48px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
@@ -57,7 +56,7 @@ button:disabled{cursor:default}
 .ask{animation:turn .3s ease-out}
 @keyframes turn{from{opacity:0;transform:translateX(12px)}}
 .ask>.soft{margin-top:12px}
-textarea,input{font-size:20px;line-height:40px;font-weight:400;color:var(--snow);border:0;border-radius:0;width:100%;background:transparent;caret-color:var(--lamp)}
+textarea,input{font-size:18px;letter-spacing:-.01em;line-height:40px;font-weight:400;color:var(--snow);border:0;border-radius:0;width:100%;background:transparent;caret-color:var(--lamp)}
 input[type=date],input[type=password]{font-family:inherit}
 textarea{display:block;resize:none;min-height:240px;padding:0;background:repeating-linear-gradient(transparent 0 39px,var(--line) 39px 40px) local}
 textarea.s{min-height:80px}
@@ -83,7 +82,7 @@ textarea::placeholder,input::placeholder{color:#98a3cc;opacity:1}
 .pr h3{font-size:15px;color:var(--mist);margin-bottom:8px}
 .say{display:grid;grid-template-columns:3.4em 1fr;gap:12px;padding:5px 0;align-items:baseline}
 .say b{font-size:15px;font-weight:600;color:var(--a)}.say.o b{color:var(--b)}
-.hand{font-size:19px;line-height:1.7;letter-spacing:-.02em;white-space:pre-wrap}
+.hand{font-size:17px;line-height:1.7;letter-spacing:-.01em;white-space:pre-wrap}
 .lg{display:flex;gap:20px;font-weight:600;font-size:15px;margin-bottom:8px}
 svg{display:block;width:100%;height:auto}svg text{font-family:inherit}
 .gn{margin-top:16px}
