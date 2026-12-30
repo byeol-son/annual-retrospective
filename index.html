@@ -38,6 +38,17 @@ button:disabled{cursor:default}
 @keyframes rise{from{transform:scaleY(0)}}
 .ttl{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:48px 0 34px}
 .ttl .big{font-size:23px}
+/* 사람 고르기 */
+.who{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.me{display:block;width:100%;text-align:left}
+.face{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;font-size:52px;font-weight:600;line-height:1}
+.fA{background:var(--c1);color:var(--ink)}.fB{background:var(--c2);color:#fff}
+.face img{display:block;width:100%;height:100%;object-fit:cover}
+.face.t{width:32px;font-size:14px;flex:none}
+.nm{display:block;margin-top:14px;text-align:center;font-size:20px;font-weight:600;letter-spacing:-.03em}
+.add{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;font-size:15px;color:var(--mist);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.add input{position:absolute;opacity:0;width:1px;height:1px}.add:focus-within{outline:2px solid var(--key)}
+.sw{display:flex;align-items:center;gap:10px}
 /* 쌓인 책 */
 .shelf{display:flex;gap:16px;overflow-x:auto;margin:0 -28px;padding:4px 28px 30px}
 .shelf>*{flex:none;text-align:left;font-size:15px;font-weight:500;display:flex;flex-direction:column;gap:10px}
@@ -165,7 +176,7 @@ const FLOW={
 /* 이 기기에만 두는 것: 내가 누구인지, 나만 보기 답 */
 let L={me:"",priv:{}};try{L=Object.assign(L,JSON.parse(localStorage.getItem(LK())||"{}"))}catch(e){}
 const saveL=()=>{try{localStorage.setItem(LK(),JSON.stringify(L))}catch(e){say("이 기기에 저장하지 못했어요.")}};
-let past={},prev={A:{},B:{},shared:{}},user,D={A:{},B:{},shared:{}},photos={},ready={A:0,B:0,shared:0},tab="1",subs=[],waiting=false;
+let past={},faces={},prev={A:{},B:{},shared:{}},user,D={A:{},B:{},shared:{}},photos={},ready={A:0,B:0,shared:0},tab="1",subs=[],waiting=false;
 const ref=k=>doc(db,"hoego",YEAR,"notes",k),me=()=>L.me,you=()=>L.me==="A"?"B":"A";
 const nm=k=>(D.shared.names||prev.shared.names||{})[k]||"";
 const $=id=>document.getElementById(id);
@@ -181,6 +192,7 @@ let stT;function state(t){const e=$("st");e.textContent=t;e.classList.add("on");
 function listen(){subs.forEach(f=>f());subs=[];prev={A:{},B:{},shared:{}};if(+YEAR>FIRST)for(const k of ["A","B","shared"])subs.push(onSnapshot(doc(db,"hoego",String(YEAR-1),"notes",k),s=>{prev[k]=s.data()||{};if(k==="shared"&&ready.shared&&!D.shared.names&&prev.shared.names)put("shared",{names:prev.shared.names},true);redraw()},()=>{}));past={};for(let y=FIRST;y<=LAST;y++)if(y!==+YEAR){past[y]={A:{},B:{}};for(const k of ["A","B"])subs.push(onSnapshot(doc(db,"hoego",String(y),"notes",k),s=>{if(past[y]){past[y][k]=s.data()||{};redraw()}},()=>{}))}ready={A:0,B:0,shared:0};
  const bad=e=>{$("app").replaceChildren(h("h1",{class:"big"},"열지 못했어요"),h("p",{},e.code==="permission-denied"?"파이어베이스 보안 규칙이 아직 적용되지 않았어요. 규칙을 게시한 뒤 새로고침해 주세요.":"인터넷 연결을 확인한 뒤 새로고침해 주세요."),h("button",{class:"go",onclick:()=>location.reload()},"새로고침"))};
  for(const k of ["A","B","shared"])subs.push(onSnapshot(ref(k),s=>{const v=merge(structuredClone(s.data()||{}),structuredClone(dirty[k]||{})),same=ready[k]&&JSON.stringify(v)===JSON.stringify(D[k]);D[k]=v;ready[k]=1;if(!same)redraw()},bad));
+ for(const k of ["A","B"])subs.push(onSnapshot(faceRef(k),s=>{const v=(s.data()||{}).d;if(typeof v==="string"&&v.startsWith("data:image/"))faces[k]=v;else delete faces[k];redraw()},()=>{}));
  subs.push(onSnapshot(collection(db,"hoego",YEAR,"photos"),s=>{const o={};s.forEach(d=>{const v=d.data().d;if(typeof v==="string"&&v.startsWith("data:image/"))o[d.id]=v});photos=o;redraw()},()=>{}))}
 let shown=false;
 const typing=()=>{const a=document.activeElement;return a&&a.matches&&a.matches("#app textarea,#app input[type=text],#app input[type=date]")};
@@ -227,7 +239,12 @@ const DA=[2,2,3,4,5,5,4,3,2,2,3,4],DB=[3,3,2,1,1,2,3,4,5,5,4,3];
 function login(){const p=h("input",{type:"password",id:"pw",autocomplete:"current-password",placeholder:"우리집 비밀번호","aria-label":"우리집 비밀번호"});const f=h("form",{onsubmit:async e=>{e.preventDefault();const b=f.querySelector("button");b.disabled=true;try{await signInWithEmailAndPassword(auth,ACCOUNT,p.value)}catch(x){b.disabled=false;say(/network/.test(x.code)?"인터넷 연결을 확인해 주세요.":/too-many/.test(x.code)?"여러 번 틀렸어요. 잠시 뒤에 다시 해주세요.":/operation-not-allowed|configuration/.test(x.code)?"파이어베이스에서 이메일 로그인을 켜주세요.":"비밀번호가 맞지 않아요.")}}},h("div",{class:"write f"},p),h("button",{class:"go",style:"margin-top:20px"},"열기"));
  return[book(YEAR,DA,DB,{open:true}),h("h1",{class:"big",style:"text-wrap:wrap;margin-top:52px"},"한 해를 보내기 전에,",h("br"),"우리 둘이서"),f]}
 function names(){const inp=(id,t)=>h("div",{class:"write f"},h("input",{type:"text",id,maxlength:12,placeholder:t,"aria-label":t})),a=inp("n1","내 이름"),b=inp("n2","상대 이름");return[big("누구와 누구의 한 해인가요?"),h("p",{class:"soft",style:"margin-top:12px"},"처음 한 번만 적으면 상대 휴대폰에서도 보여요."),a,b,h("div",{style:"margin-top:24px"},h("button",{class:"go",onclick:()=>{const x=$("n1").value.trim(),y=$("n2").value.trim();if(!x||!y||x===y)return say("서로 다른 두 이름을 적어주세요.");put("shared",{names:{A:x,B:y}},true);L.me="A";saveL();draw()}},"시작하기"))]}
-function who(){return[big("지금 쓰는 사람은 누구인가요?"),h("div",{style:"display:flex;gap:12px;margin-top:28px"},["A","B"].map(k=>h("button",{class:"go",onclick:()=>{L.me=k;saveL();draw()}},nm(k))))]}
+/* 두 사람의 얼굴 사진: 해마다 다시 넣지 않아도 되게 연도와 따로 둬요 */
+const faceRef=k=>doc(db,"hoego","faces","people",k);
+async function square(f){const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const n=Math.min(im.naturalWidth,im.naturalHeight),z=Math.min(640,n),c=document.createElement("canvas");c.width=c.height=z;c.getContext("2d").drawImage(im,(im.naturalWidth-n)/2,(im.naturalHeight-n)*.4,n,n,0,0,z,z);return c.toDataURL("image/jpeg",.85)}finally{URL.revokeObjectURL(u)}}
+const face=(k,c)=>h("span",{class:"face f"+k+" "+(c||"")},faces[k]?h("img",{src:faces[k],alt:""}):h("span",{"aria-hidden":"true"},nm(k).slice(0,1)));
+function who(){return[h("div",{style:"margin:auto 0"},big("지금 쓰는 사람은 누구인가요?"),h("div",{class:"who"},["A","B"].map(k=>h("div",{},h("button",{class:"me",onclick:()=>{L.me=k;saveL();draw()}},face(k),h("span",{class:"nm"},nm(k))),
+ h("label",{class:"add"},faces[k]?"사진 바꾸기":"사진 넣기",h("input",{type:"file",accept:"image/*","aria-label":nm(k)+" 사진 고르기",onchange:async e=>{const f=e.target.files[0];if(!f)return;say("사진을 올리고 있어요.");let d;try{d=await square(f)}catch(x){return say("이 사진은 열지 못했어요. 다른 사진이나 캡처로 해보세요.")}try{await setDoc(faceRef(k),{d});say(nm(k)+" 사진을 넣었어요.")}catch(x){say("사진을 올리지 못했어요. 다시 해주세요.")}}}))))))]}
 function openYear(y){if(String(y)===YEAR)return;flush();const m=L.me;YEAR=String(y);L={me:m,priv:{}};try{const o=JSON.parse(localStorage.getItem(LK())||"{}");L.priv=o.priv||{}}catch(e){}saveL();D={A:{},B:{},shared:{}};photos={};view={p:"home",i:0};shown=false;listen()}
 /* 표지와 목차 */
 function count(d){const q=d===1?N1:N2,n=q.filter(x=>mine(x[0])).length+(d===1&&scores(me()).every(Boolean)?1:0);return[n,q.length+(d===1?1:0)]}
@@ -247,7 +264,7 @@ function home(){const row=(t,s,on,fn)=>h("button",{class:"pick"+(on?" on":""),di
   part(1,"첫째 날, 돌아보고 고마워하기"),part(2,"둘째 날, 반성하고 준비하기"),
   h("section",{class:"day"},h("h2",{},YEAR+"년 모아보기"),row("완성된 한 권",both(1)?"펼쳐보기":"첫째 날을 마치면 열려요",both(1),both(1)?()=>go("all"):null)),
   LAST===FIRST&&h("section",{class:"day",style:"padding-bottom:0"},h("h2",{style:"margin-bottom:14px"},"해마다 한 권씩"),shelf),
-  h("div",{class:"day",style:"display:flex;justify-content:space-between;font-size:15px"},h("button",{class:"ghost",onclick:()=>{L.me="";saveL();draw()}},"사용자 바꾸기 ("+nm(me())+")"),h("button",{class:"ghost",onclick:()=>{flush();signOut(auth)}},"잠그기"))]}
+  h("div",{class:"day",style:"display:flex;justify-content:space-between;font-size:15px"},h("button",{class:"ghost",onclick:()=>{L.me="";saveL();draw()}},h("span",{class:"sw"},face(me(),"t"),nm(me())+", 사용자 바꾸기")),h("button",{class:"ghost",onclick:()=>{flush();signOut(auth)}},"잠그기"))]}
 /* 한 장씩 */
 const LV=["조금 힘든","흐린","잔잔한","따뜻한","아주 환한"];
 function step(){const f=FLOW[view.p],[ty,q]=f[view.i],last=view.i===f.length-1;let body,small=false;
