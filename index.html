@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>2026 우리집 회고</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#1b2330;--sub:#5d6878;--line:#d9dee6;--me:#2450c8;--you:#c8402a;--mebg:#e9eefc;--youbg:#fcebe7;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--ink:#e9edf4;--sub:#9aa5b6;--line:#313a48;--me:#8aa8ff;--you:#ff9480;--mebg:#212c4a;--youbg:#432622;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:680px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:28px;line-height:1.3;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:22px;line-height:1.35;margin:36px 0 4px;letter-spacing:-.01em}
+h3{font-size:17px;margin:28px 0 4px}
+p{margin:0 0 12px}.sub{color:var(--sub);font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{max-width:680px;margin:0 auto;display:flex;padding:0 8px}
+nav button{flex:1;border:0;background:none;color:var(--sub);font:inherit;font-weight:600;padding:12px 4px;min-height:48px;border-bottom:3px solid transparent;border-radius:0}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--me)}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px}
+:focus-visible{outline:3px solid var(--me);outline-offset:2px}
+.btn{background:var(--me);color:var(--card);border:0;font-weight:700;padding:10px 18px}
+.btn2{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:10px 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.q label.t{display:block;font-weight:600;margin-bottom:8px}
+textarea,input[type=text],input[type=date],input[type=password]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px}
+textarea{min-height:76px;resize:vertical;display:block}
+.pv{display:flex;align-items:center;gap:8px;color:var(--sub);font-size:14px;margin-top:8px;min-height:32px}
+.pv input{width:18px;height:18px;accent-color:var(--me)}
+.mo{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:8px;margin:4px 0}
+.mo b{font-size:15px}.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sc button{background:var(--card);border:1px solid var(--line);color:var(--sub);padding:0}
+.sc button[aria-pressed=true]{background:var(--me);border-color:var(--me);color:var(--card);font-weight:700}
+.ans{border-radius:8px;padding:8px 12px;margin:6px 0;white-space:pre-wrap}
+.ans small{display:block;font-weight:700;font-size:13px}
+.ans.m{background:var(--mebg)}.ans.m small{color:var(--me)}
+.ans.y{background:var(--youbg)}.ans.y small{color:var(--you)}
+.note{border:1px dashed var(--sub);border-radius:12px;padding:14px;margin:14px 0}
+svg{display:block;width:100%;height:auto}
+.gr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 8px}
+.lg{display:flex;gap:16px;font-size:14px;font-weight:700;padding:0 8px 6px}
+.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ph label.pic{display:grid;place-items:center;aspect-ratio:1;background:var(--bg);color:var(--sub);cursor:pointer;font-size:15px;position:relative}
+.ph label.pic:focus-within{outline:3px solid var(--me);outline-offset:-3px}
+.ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.ph input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.ph .c{padding:8px}.ph .c b{font-size:14px}
+.x{border:0;background:none;color:var(--sub);font-size:14px;min-height:32px;float:right;text-decoration:underline}
+#st{max-width:680px;margin:0 auto;padding:2px 16px;font-size:13px;color:var(--sub);text-align:right;min-height:22px}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;width:max-content;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+#msg.on{opacity:1}
+[hidden]{display:none!important}
+@media print{nav,.noprint,#msg{display:none!important}body{background:#fff}.q,.ph,.gr{break-inside:avoid}main{padding:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav" hidden><div role="tablist" id="tabs"></div><p id="st" role="status"></p></nav>
+<main id="app"><p>페이지를 여는 중이에요.</p></main>
+<div id="msg" role="status" aria-live="polite"></div>
+<script>
+setTimeout(function(){if(window.hoegoStarted)return;document.getElementById("app").innerHTML="<h1>여기서는 열 수 없어요</h1><p>파이어베이스에 연결하지 못했어요. Claude 미리보기에서는 막혀 있어요. 깃헙 페이지에 올린 주소를 사파리나 크롬에서 열어주세요.</p><p class='sub'>그 주소에서도 이 글이 보이면 인터넷 연결을 확인하고 새로고침해 주세요.</p>"},6000);
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,collection,setDoc,deleteDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+/* 청첩장과 같은 파이어베이스 프로젝트. 이 값은 공개돼도 되고, 내용은 보안 규칙이 지켜요. */
+const CONFIG={apiKey:"AIzaSyDj5ELPuBynx9IqWkrMJ5IqFLB5GOXh8Ok",authDomain:"wedding-invitation-2bbaf.firebaseapp.com",projectId:"wedding-invitation-2bbaf",storageBucket:"wedding-invitation-2bbaf.firebasestorage.app",messagingSenderId:"166603008244",appId:"1:166603008244:web:8f397024532ed0b57ed6a1"};
+const ACCOUNT="our-home@example.com",YEAR="2026";
+const app=initializeApp(CONFIG),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+const MON=[...Array(12)].map((_,i)=>i+1+"월"),LK="hoego-"+YEAR;
+const Q={
+ 1:[["work","일"],["body","몸과 마음"],["people","가족과 친구"],["learn","배움과 취미"],["rest","쉼과 여행"]],
+ 2:[["best","올해 내가 가장 잘한 선택은"],["brave","올해 가장 용기 냈던 일은"],["new","올해 나에 대해 새로 알게 된 것은"],["redo","다시 돌아간다면 다르게 하고 싶은 일은"]],
+ 3:[["keep","내년에도 이어가고 싶은 것은"],["try","올해 아쉬웠던 것은 (  ), 그래서 내년에 해볼 것은"],["be","2027년의 나는 (  )하는 사람이다"],["ask","상대가 이것만 해주면 내 하루가 편해질 일은"]],
+ g:[["g1","고마움 첫 번째"],["g2","고마움 두 번째"],["g3","고마움 세 번째"]],
+ u1:[["ubest","올해 우리가 함께 내린 가장 잘한 선택은"],["uteam","올해 우리가 한 팀 같았던 순간은"],["unew","올해 서로에 대해 새로 알게 된 것은"],["uredo","다시 돌아간다면 우리가 다르게 하고 싶은 일은"]],
+ u2:[["ukeep","우리가 내년에도 이어가고 싶은 것은"],["usad","올해 우리에게 아쉬웠던 것은"],["utry","그래서 내년에 함께 해볼 것은"],["ube","2027년의 우리는 (  )하는 부부다"]]
+};
+/* 이 기기에만 두는 것: 내가 누구인지, 나만 보기 답 */
+let L={me:"",priv:{}};try{L=Object.assign(L,JSON.parse(localStorage.getItem(LK)||"{}"))}catch(e){}
+const saveL=()=>{try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){say("이 기기에 저장하지 못했어요.")}};
+let user,D={A:{},B:{},shared:{}},photos={},ready={A:0,B:0,shared:0},tab="1",subs=[],waiting=false;
+const ref=k=>doc(db,"hoego",YEAR,"notes",k),me=()=>L.me,you=()=>L.me==="A"?"B":"A";
+const nm=k=>(D.shared.names||{})[k]||"";
+const $=id=>document.getElementById(id);
+let mt;function say(t){const m=$("msg");m.textContent=t;m.classList.add("on");clearTimeout(mt);mt=setTimeout(()=>m.classList.remove("on"),3500)}
+function h(tag,at,...ch){const e=document.createElement(tag);for(const k in at||{}){const v=at[k];if(v==null||v===false)continue;if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="value"||k==="checked")e[k]=v;else e.setAttribute(k,v===true?"":v)}for(const c of ch.flat(5))if(c!=null&&c!==false&&c!==0)e.append(c);return e}
+/* 저장: 바뀐 칸만 보내서 둘이 동시에 써도 서로의 칸을 덮지 않음 */
+const dirty={};let ft;
+const merge=(t,s)=>{for(const k in s)if(s[k]&&typeof s[k]==="object"&&!Array.isArray(s[k]))t[k]=merge(t[k]&&typeof t[k]==="object"?t[k]:{},s[k]);else t[k]=s[k];return t};
+function put(k,part,now){merge(D[k],structuredClone(part));dirty[k]=merge(dirty[k]||{},structuredClone(part));state("저장 중");clearTimeout(ft);if(now)flush();else ft=setTimeout(flush,500)}
+function flush(){clearTimeout(ft);for(const k of Object.keys(dirty)){const d=dirty[k];delete dirty[k];setDoc(ref(k),d,{merge:true}).then(()=>{if(!Object.keys(dirty).length)state("저장됨")}).catch(e=>{state("저장 안 됨");say(e.code==="permission-denied"?"저장 권한이 없어요. 파이어베이스 규칙을 확인해 주세요.":"저장하지 못했어요. 인터넷 연결을 확인해 주세요.")})}}
+addEventListener("visibilitychange",()=>{if(document.hidden)flush()});addEventListener("pagehide",flush);
+function state(t){$("st").textContent=t}
+function listen(){subs.forEach(f=>f());subs=[];ready={A:0,B:0,shared:0};
+ const bad=e=>{$("app").replaceChildren(h("h1",{},"열지 못했어요"),h("p",{},e.code==="permission-denied"?"파이어베이스 보안 규칙이 아직 적용되지 않았어요. 규칙을 게시한 뒤 새로고침해 주세요.":"인터넷 연결을 확인한 뒤 새로고침해 주세요."),h("button",{class:"btn2",onclick:()=>location.reload()},"새로고침"))};
+ for(const k of ["A","B","shared"])subs.push(onSnapshot(ref(k),s=>{const v=merge(structuredClone(s.data()||{}),structuredClone(dirty[k]||{})),same=ready[k]&&JSON.stringify(v)===JSON.stringify(D[k]);D[k]=v;ready[k]=1;if(!same)redraw()},bad));
+ subs.push(onSnapshot(collection(db,"hoego",YEAR,"photos"),s=>{const o={};s.forEach(d=>{const v=d.data().d;if(typeof v==="string"&&v.startsWith("data:image/"))o[d.id]=v});photos=o;redraw()},()=>{}))}
+let shown=false;
+const typing=()=>{const a=document.activeElement;return a&&a.matches&&a.matches("#app textarea,#app input[type=text],#app input[type=date]")};
+function redraw(){if(!(ready.A&&ready.B&&ready.shared))return;if(shown&&typing()){waiting=true;return}waiting=false;draw()}
+document.addEventListener("focusout",()=>setTimeout(()=>{if(waiting&&!typing())redraw()},150));
+async function shrink(f){const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();let mx=1200,q=.82,out;do{const s=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);mx*=.8;q=Math.max(.6,q-.06)}while(out.length>800000);return out}finally{URL.revokeObjectURL(u)}}
+/* 조각 */
+const isP=k=>L.priv[k]!=null,mine=k=>isP(k)?L.priv[k]:(D[me()].a||{})[k]||"",done=(w,d)=>!!(D[w].done||{})[d];
+const scores=w=>MON.map((_,i)=>Math.min(5,Math.max(0,Number((D[w].m||{})[i])||0)));
+function field(k,label,priv,hint){const id="f-"+k;return h("div",{class:"q"},h("label",{class:"t",for:id},label),h("textarea",{id,placeholder:hint||"",value:mine(k),oninput:e=>{const v=e.target.value;if(isP(k)){L.priv[k]=v;saveL()}else put(me(),{a:{[k]:v}})}}),
+ priv&&h("label",{class:"pv"},h("input",{type:"checkbox",checked:isP(k),onchange:e=>{const v=$(id).value;if(e.target.checked){L.priv[k]=v;saveL();put(me(),{a:{[k]:""}},true)}else{delete L.priv[k];saveL();put(me(),{a:{[k]:v}},true)}}}),"나만 보기 (이 휴대폰에만 저장)"))}
+function ufield(k,label){const id="f-"+k;return h("div",{class:"q"},h("label",{class:"t",for:id},label),h("textarea",{id,value:(D.shared.us||{})[k]||"",oninput:e=>put("shared",{us:{[k]:e.target.value}})}))}
+function pair(qs,day){const see=done(me(),day)&&done(you(),day);return qs.map(([k,l])=>{const m=(D[me()].a||{})[k],y=see&&(D[you()].a||{})[k];return m||y?h("div",{class:"q"},h("b",{},l),m&&h("div",{class:"ans m"},h("small",{},nm(me())),m),y&&h("div",{class:"ans y"},h("small",{},nm(you())),y)):null}).filter(Boolean)}
+function finish(day){const a=done(me(),day),b=done(you(),day);
+ if(!a)return h("div",{class:"note noprint"},h("p",{},(b?nm(you())+"님은 다 썼어요. ":"")+"둘 다 다 쓰면 서로의 답이 열려요. 누른 뒤에도 고칠 수 있어요."),h("button",{class:"btn",onclick:()=>{put(me(),{done:{[day]:true}},true);draw()}},"나의 회고 다 썼어요"));
+ return h("div",{class:"note noprint"},h("p",{style:"margin:0"},b?"둘 다 다 썼어요. 이제 같이 이야기해요.":nm(you())+"님이 다 쓰면 서로의 답이 저절로 열려요."))}
+function graph(){const see=done(me(),1)&&done(you(),1),NS="http://www.w3.org/2000/svg",x=i=>46+i*52,y=v=>226-(v-1)*46,A=scores(me()),B=scores(you());
+ const s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 640 270");s.setAttribute("role","img");s.setAttribute("aria-label","달별 기분 점수 그래프");
+ const add=(t,a,tx)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;s.append(e)};
+ for(let v=1;v<=5;v++){add("line",{x1:34,x2:630,y1:y(v),y2:y(v),stroke:"var(--line)"});add("text",{x:12,y:y(v)+6,fill:"var(--sub)","font-size":18},v)}
+ MON.forEach((m,i)=>add("text",{x:x(i),y:262,"text-anchor":"middle",fill:"var(--sub)","font-size":18},i+1));
+ const line=(m,c,sq)=>{let g=[];const fl=()=>{if(g.length>1)add("polyline",{points:g.join(" "),fill:"none",stroke:c,"stroke-width":4,"stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":sq?"2 9":"none"});g=[]};m.forEach((v,i)=>v?g.push(x(i)+","+y(v)):fl());fl();m.forEach((v,i)=>{if(v)sq?add("rect",{x:x(i)-9,y:y(v)-9,width:18,height:18,fill:c}):add("circle",{cx:x(i),cy:y(v),r:6,fill:c})})};
+ if(see)line(B,"var(--you)",true);line(A,"var(--me)",false);
+ const out=[h("div",{class:"gr"},h("div",{class:"lg"},h("span",{style:"color:var(--me)"},"● "+nm(me())),see&&h("span",{style:"color:var(--you)"},"■ "+nm(you()))),s)];
+ if(see){const d=A.map((v,i)=>v&&B[i]?Math.abs(v-B[i]):-1),mx=Math.max(...d),hi=MON.filter((_,i)=>A[i]>=4&&B[i]>=4);
+  if(hi.length)out.push(h("p",{},h("b",{},"둘 다 높았던 달: "),hi.join(", ")+". 무엇을 함께하고 있었나요?"));
+  if(mx>0)out.push(h("p",{},h("b",{},"선이 가장 벌어진 달: "),MON.filter((_,i)=>d[i]===mx).join(", ")+". 서로 무엇을 다르게 느꼈나요?"))}
+ return out}
+function album(ro){const cap=D.shared.cap||{};return h("div",{class:"alb"},MON.map((m,i)=>{if(ro&&!photos[i]&&!cap[i])return null;
+ return h("div",{class:"ph"},h("label",{class:"pic"},photos[i]?h("img",{src:photos[i],alt:m+" 사진"}):ro?"사진 없음":"사진 고르기",!ro&&h("input",{type:"file",accept:"image/*","aria-label":m+" 사진 고르기",onchange:async e=>{const f=e.target.files[0];if(!f)return;say(m+" 사진을 올리고 있어요.");let d;try{d=await shrink(f)}catch(x){return say("이 사진은 열지 못했어요. 다른 사진이나 캡처로 해보세요.")}try{await setDoc(doc(db,"hoego",YEAR,"photos",String(i)),{d});say(m+" 사진을 넣었어요.")}catch(x){say("사진을 올리지 못했어요. 다시 해주세요.")}}})),
+  h("div",{class:"c"},h("b",{},m),!ro&&photos[i]&&h("button",{class:"x","aria-label":m+" 사진 빼기",onclick:()=>{if(confirm(m+" 사진을 뺄까요?"))deleteDoc(doc(db,"hoego",YEAR,"photos",String(i)))}},"빼기"),ro?h("div",{},cap[i]):h("input",{type:"text",value:cap[i]||"",placeholder:"한 줄","aria-label":m+" 한 줄",oninput:e=>put("shared",{cap:{[i]:e.target.value}})})))}))}
+/* 화면 */
+function login(){const p=h("input",{type:"password",id:"pw",autocomplete:"current-password"});const f=h("form",{onsubmit:async e=>{e.preventDefault();const b=f.querySelector("button");b.disabled=true;try{await signInWithEmailAndPassword(auth,ACCOUNT,p.value)}catch(x){b.disabled=false;say(/network/.test(x.code)?"인터넷 연결을 확인해 주세요.":/too-many/.test(x.code)?"여러 번 틀렸어요. 잠시 뒤에 다시 해주세요.":/operation-not-allowed|configuration/.test(x.code)?"파이어베이스에서 이메일 로그인을 켜주세요.":"비밀번호가 맞지 않아요.")}}},h("div",{class:"q"},h("label",{class:"t",for:"pw"},"우리집 비밀번호"),p),h("button",{class:"btn"},"열기"));
+ return[h("h1",{},"2026 우리집 회고"),h("p",{class:"sub"},"둘만 볼 수 있어요. 비밀번호는 처음 한 번만 넣으면 돼요."),f]}
+function names(){const a=h("input",{type:"text",id:"n1",maxlength:12}),b=h("input",{type:"text",id:"n2",maxlength:12});return[h("h1",{},"누가 쓰나요?"),h("p",{class:"sub"},"처음 한 번만 정하면 상대 휴대폰에서도 이 이름이 보여요."),h("div",{class:"q"},h("label",{class:"t",for:"n1"},"내 이름"),a),h("div",{class:"q"},h("label",{class:"t",for:"n2"},"상대 이름"),b),h("button",{class:"btn",onclick:()=>{const x=a.value.trim(),y=b.value.trim();if(!x||!y||x===y)return say("서로 다른 두 이름을 적어주세요.");put("shared",{names:{A:x,B:y}},true);L.me="A";saveL();draw()}},"시작하기")]}
+function who(){return[h("h1",{},"누구인가요?"),h("p",{class:"sub"},"이 휴대폰을 쓰는 사람을 골라요."),h("div",{class:"row"},["A","B"].map(k=>h("button",{class:"btn2",style:"flex:1;font-weight:700",onclick:()=>{L.me=k;saveL();draw()}},nm(k))))]}
+function day1(){const sc=scores(me());return[h("h1",{},"돌아보고 고마워하기"),h("p",{class:"sub"},"1일차. 나의 회고 25분, 우리의 회고 55분"),
+ h("h2",{},"나의 회고"),h("h3",{},"영역별로 한 줄씩"),h("p",{class:"sub"},"무슨 일이 있었고, 그때 어떤 마음이었는지 적어요. 떠오르지 않으면 비워둬요."),Q[1].map(([k,l])=>field(k,l,true)),
+ h("h3",{},"달별 점수"),h("p",{class:"sub"},"사진첩을 넘기면서 그달의 기분을 골라요. 1은 힘들었던 달, 5는 아주 좋았던 달이에요."),
+ MON.map((m,i)=>h("div",{class:"mo",role:"group","aria-label":m+" 점수"},h("b",{},m),h("div",{class:"sc"},[1,2,3,4,5].map(v=>h("button",{"aria-pressed":String(sc[i]===v),"aria-label":m+" "+v+"점",onclick:e=>{const n=scores(me())[i]===v?0:v;put(me(),{m:{[i]:n}});[...e.currentTarget.parentNode.children].forEach((b,j)=>b.setAttribute("aria-pressed",String(n===j+1)));const g=$("g");if(g)g.replaceChildren(...graph())}},String(v)))))),
+ finish(1),
+ done(me(),1)&&done(you(),1)&&[h("h2",{},"우리의 회고"),
+ h("h3",{},"1. 한 영역씩 들려주기 (10분)"),h("p",{},"들려주고 싶은 영역을 하나씩 골라 이야기해요. 듣는 사람은 \"그때 어떤 마음이었어?\"라고 물어봐요."),pair(Q[1],1),
+ h("h3",{},"2. 두 사람의 그래프 (10분)"),h("div",{id:"g"},graph()),
+ h("h3",{},"3. 우리집 연감 12장 (15분)"),h("p",{class:"sub"},"달마다 한 장만 남기고 한 줄을 적어요. 둘 중 누구든 올릴 수 있어요."),album(false),h("div",{class:"q",style:"margin-top:16px"},h("label",{class:"t",for:"ti"},"연감 제목"),h("input",{type:"text",id:"ti",value:D.shared.title||"",oninput:e=>put("shared",{title:e.target.value})})),
+ h("h3",{},"4. 고마움 쓰고 읽어주기 (20분)"),h("p",{},"각자 휴대폰에 쓰고, 눈을 보고 읽어줘요. 거기서 보이는 상대의 좋은 점까지 적어요. 상대의 글은 모아보기에서 볼 수 있어요."),Q.g.map(([k,l],i)=>field(k,l,false,i?"":"운전해 줘서 고마워. 당신은 내 피곤함을 먼저 알아채는 사람이야."))]]}
+function day2(){const P=D.shared.prom||{};return[h("h1",{},"반성하고 준비하기"),h("p",{class:"sub"},"2일차. 나의 회고 40분, 우리의 회고 60분"),
+ h("h2",{},"나의 회고"),h("h3",{},"2026년의 나"),h("p",{class:"sub"},"문장을 이어서 써요. 부부 사이의 일이 아니어도 돼요."),Q[2].map(([k,l])=>field(k,l,true)),h("h3",{},"2027년의 나"),Q[3].map(([k,l])=>field(k,l,true)),finish(2),
+ done(me(),2)&&done(you(),2)&&[h("h2",{},"우리의 회고"),h("p",{class:"sub"},"서로의 답을 보고, 둘이 상의해서 하나로 써요. 한 사람이 적으면 상대 휴대폰에도 보여요."),pair([...Q[2],...Q[3]],2),
+ h("h3",{},"1. 2026년의 우리 (20분)"),Q.u1.map(([k,l])=>ufield(k,l)),h("p",{class:"sub"},"마지막 문장은 누구의 잘못인지 따지지 않고, 어떤 상황이었는지만 이야기해요."),
+ h("h3",{},"2. 2027년의 우리 (15분)"),Q.u2.map(([k,l])=>ufield(k,l)),
+ h("h3",{},"3. 약속 3개 (10분)"),h("p",{},"꼭 지킬 것만 골라 공유 캘린더에도 바로 넣어요. 3월 말과 6월 초에 20분씩 다시 봐요."),
+ [0,1,2].map(i=>{const p=P[i]||{};return h("div",{class:"q"},h("label",{class:"t",for:"p"+i},"약속 "+(i+1)),h("textarea",{id:"p"+i,value:p.t||"",oninput:e=>put("shared",{prom:{[i]:{t:e.target.value}}})}),h("label",{class:"sub",for:"w"+i},"맡을 사람"),h("input",{type:"text",id:"w"+i,value:p.w||"",oninput:e=>put("shared",{prom:{[i]:{w:e.target.value}}})}),h("label",{class:"sub",for:"d"+i},"첫 날짜"),h("input",{type:"date",id:"d"+i,value:p.d||"",oninput:e=>put("shared",{prom:{[i]:{d:e.target.value}}})}))}),
+ h("h3",{},"4. 2027년 12월에서 온 편지 (15분)"),h("p",{},"이건 종이에 손으로 써요. 1년 뒤의 내가 지금의 우리에게 보내는 편지예요. 서로 읽지 않고 한 봉투에 넣어 봉한 다음, 내년 회고 때 열어요.")]]}
+function result(){const U=D.shared.us||{},us=[...Q.u1,...Q.u2].filter(([k])=>U[k]).map(([k,l])=>h("div",{class:"q"},h("b",{},l),h("div",{style:"white-space:pre-wrap"},U[k]))),pr=Object.values(D.shared.prom||{}).filter(p=>p&&p.t),gt=pair(Q.g,1),one=pair(Q[1],1),two=pair([...Q[2],...Q[3]],2),any=Object.keys(photos).length||Object.values(D.shared.cap||{}).some(Boolean);
+ return[h("h1",{},D.shared.title||"우리의 2026년"),h("p",{class:"sub"},nm("A")+" & "+nm("B")),h("h2",{},"두 사람의 그래프"),graph(),any&&[h("h2",{},"연감"),album(true)],gt.length&&[h("h2",{},"고마움"),gt],us.length&&[h("h2",{},"우리의 문장"),us],
+ pr.length&&[h("h2",{},"2027년 우리의 약속"),pr.map((p,i)=>h("div",{class:"q"},h("b",{},(i+1)+". "+p.t),h("div",{class:"sub"},[p.w,p.d].filter(Boolean).join(" / "))))],one.length&&[h("h2",{},"각자의 2026년"),one],two.length&&[h("h2",{},"각자의 문장"),two],
+ h("div",{class:"row noprint",style:"margin-top:32px"},h("button",{class:"btn",onclick:()=>print()},"PDF로 저장, 인쇄"),h("button",{class:"btn2",onclick:()=>{L.me="";saveL();draw()}},"사용자 바꾸기"),h("button",{class:"btn2",onclick:()=>{flush();signOut(auth)}},"잠그기"))]}
+function draw(){const y=scrollY,go=user&&nm("A")&&me();$("nav").hidden=!go;shown=true;
+ $("tabs").replaceChildren(...[["1","1일차"],["2","2일차"],["r","모아보기"]].map(([k,l])=>h("button",{role:"tab","aria-selected":String(tab===k),onclick:()=>{tab=k;draw();scrollTo(0,0)}},l)));
+ const v=!user?login():!nm("A")?names():!me()?who():tab==="1"?day1():tab==="2"?day2():result();
+ $("app").replaceChildren(...v.flat(5).filter(x=>x!=null&&x!==false&&x!==0));scrollTo(0,y)}
+onAuthStateChanged(auth,u=>{window.hoegoStarted=true;user=u;shown=false;if(u){$("app").replaceChildren(h("p",{},"회고를 불러오는 중이에요."));listen();setTimeout(()=>{if(user&&!shown&&!$("app").querySelector("h1"))$("app").append(h("p",{},"오래 걸리고 있어요. 파이어베이스에 Firestore 데이터베이스가 있는지, 인터넷이 연결됐는지 확인해 주세요."),h("button",{class:"btn2",onclick:()=>location.reload()},"새로고침"))},10000)}else{subs.forEach(f=>f());subs=[];D={A:{},B:{},shared:{}};photos={};draw()}});
+</script>
+</body>
+</html>
