@@ -125,6 +125,7 @@ textarea::placeholder,input::placeholder{color:#767672;opacity:1}
 .mp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}.mp .th,.mp .plus{height:96px;aspect-ratio:auto}
 .mp .plus,.mini .plus{grid-column:auto/span var(--n,1);min-height:0;border:1px dashed #a9a9a2;padding:6px;justify-content:center;align-content:center}
 .th{position:relative}.th em{position:absolute;left:6px;bottom:6px;padding:1px 8px;border-radius:10px;background:rgba(28,28,28,.78);color:#fff;font-size:12px;font-style:normal;line-height:1.6}
+.th em,.pic em{max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pic em{position:absolute;left:8px;bottom:8px;padding:2px 10px;border-radius:12px;font-size:13px;font-style:normal;line-height:1.6}em.fA{background:var(--c1);color:var(--ink)}em.fB{background:var(--c2);color:#fff}.mini .w2{aspect-ratio:auto;min-height:48px}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}button.pic{width:100%;padding:0}
 .zb{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px}.zb .ghost{color:#fff}
 /* 둘이 함께 */
@@ -164,7 +165,7 @@ setTimeout(function(){if(window.hoegoStarted)return;document.getElementById("app
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,collection,setDoc,deleteDoc,onSnapshot,writeBatch}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,collection,setDoc,deleteDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 /* 청첩장과 같은 파이어베이스 프로젝트. 이 값은 공개돼도 되고, 내용은 보안 규칙이 지켜요. */
 const CONFIG={apiKey:"AIzaSyDj5ELPuBynx9IqWkrMJ5IqFLB5GOXh8Ok",authDomain:"wedding-invitation-2bbaf.firebaseapp.com",projectId:"wedding-invitation-2bbaf",storageBucket:"wedding-invitation-2bbaf.firebasestorage.app",messagingSenderId:"166603008244",appId:"1:166603008244:web:8f397024532ed0b57ed6a1"};
 const ACCOUNT="our-home@example.com",FIRST=2026;
@@ -279,21 +280,22 @@ function graph(){const NS="http://www.w3.org/2000/svg",see=both(1),x=i=>50+i*51,
  return h("div",{class:"gr"},h("div",{class:"lg"},["A","B"].map(w=>(see||w===me())&&h("span",{style:"color:var(--"+w.toLowerCase()+")"},(w==="A"?"● ":"■ ")+nm(w)))),s)}
 function notes(){const A=scores(me()),B=scores(you());if(!both(1))return null;const d=A.map((v,i)=>v&&B[i]?Math.abs(v-B[i]):-1),mx=Math.max(...d),hi=MON.filter((_,i)=>A[i]>=4&&B[i]>=4);
  return[hi.length>0&&h("p",{class:"gn"},hi.join(", ")+"에는 둘 다 환했어요. 그때 무엇을 함께하고 있었나요?"),mx>0&&h("p",{class:"gn"},MON.filter((_,i)=>d[i]===mx).join(", ")+"에는 두 마음이 가장 멀었어요. 서로 무엇을 다르게 느꼈나요?")]}
-/* 달 사진은 둘이 합쳐 세 장: 대표는 photos, 나머지는 pics에 두고 기분 고르기 화면과 앨범이 같이 써요 */
-const MMAX=3,mk=i=>"m"+i,monL=i=>[...(photos[i]?[{d:photos[i]}]:[]),...pic("shared",mk(i))].slice(0,MMAX),mainRef=(y,i)=>doc(db,"hoego",y,"photos",String(i)),picRef=(y,id)=>doc(db,"hoego",y,"pics",id);
-async function upMon(i,e){const all=[...e.target.files],y=YEAR,fs=all.slice(0,MMAX-monL(i).length);e.target.value="";let n=0,bad=0;
- for(const f of fs){say(MON[i]+" 사진을 올리고 있어요. ("+(n+bad+1)+"/"+fs.length+")");try{const free=()=>YEAR===y&&!photos[i],d=await(free()?shrink(f):shrink(f,1000,300000));if(YEAR===y&&monL(i).length>=MMAX)break;if(free())await setDoc(mainRef(y,i),{d});else await setDoc(picRef(y,"shared_"+mk(i)+"_"+Date.now()+Math.random().toString(36).slice(2,6)),{w:"shared",k:mk(i),d});n++}catch(x){bad++}}
- if(all.length)say(bad?bad+"장은 올리지 못했어요. 다른 사진이나 캡처로 해보세요.":all.length>n?"한 달에 "+MMAX+"장까지 넣을 수 있어요. 앞에서부터 "+n+"장을 넣었어요.":MON[i]+" 사진을 넣었어요.")}
-/* 대표를 빼면 다음 사진이 대표가 돼요. 묶어서 저장해 중간에 끊겨도 사진을 잃지 않아요 */
-function rmMon(i,p){if(!confirm(MON[i]+" 사진을 뺄까요? 앨범에서도 빠져요."))return;const b=writeBatch(db),nxt=!p.id&&pic("shared",mk(i))[0];if(p.id)b.delete(picRef(YEAR,p.id));else if(nxt){b.set(mainRef(YEAR,i),{d:nxt.d});b.delete(picRef(YEAR,nxt.id))}else b.delete(mainRef(YEAR,i));b.commit().catch(()=>say("사진을 빼지 못했어요. 다시 해주세요."))}
-async function leadMon(i,p){const y=YEAR,old=photos[i];try{const b=writeBatch(db),d=old&&await shrink(await(await fetch(old)).blob(),1000,300000);if(YEAR!==y||photos[i]!==old||!pic("shared",mk(i)).some(x=>x.id===p.id))return say("그사이 사진이 바뀌었어요. 다시 해주세요.");b.set(mainRef(y,i),{d:p.d});if(old)b.set(picRef(y,p.id),{w:"shared",k:mk(i),d});else b.delete(picRef(y,p.id));await b.commit();say("대표 사진을 바꿨어요.")}catch(x){say("대표 사진을 바꾸지 못했어요. 다시 해주세요.")}}
-const openMon=(i,p,ro)=>zoom(p.d,!ro&&h("button",{class:"ghost",onclick:()=>rmMon(i,p)},"빼기"),!ro&&p.id&&h("button",{class:"ghost",onclick:()=>leadMon(i,p)},"대표로 하기"));
-const monTh=(i,p,j,ro,tag)=>h("button",{class:"th","aria-label":MON[i]+" "+(j+1)+"번째 사진 크게 보기",onclick:()=>openMon(i,p,ro)},h("img",{src:p.d,alt:""}),tag&&h("em",{},"대표"));
-const monIn=i=>h("input",{type:"file",accept:"image/*",multiple:true,"aria-label":MON[i]+" 사진 고르기",onchange:e=>upMon(i,e)});
-function monPic(i){const l=monL(i),left=MMAX-l.length;return h("div",{class:"mp"},l.map((p,j)=>monTh(i,p,j,false,!j&&l.length>1)),left>0&&h("label",{class:"plus",style:"--n:"+left},h("span",{},l.length?"사진 더 넣기":MON[i]+" 사진 고르기 ("+MMAX+"장까지)"),monIn(i)))}
-function album(ro){const cap=D.shared.cap||{};return h("div",{class:"alb"},MON.map((m,i)=>{const l=monL(i),more=l.slice(1);if(ro&&!l.length&&!cap[i])return null;
- return h("div",{class:"ph"},l.length?h("button",{class:"pic","aria-label":m+" 대표 사진 크게 보기",onclick:()=>openMon(i,l[0],ro)},h("img",{src:l[0].d,alt:m+" 사진"})):ro?h("div",{class:"pic"},"사진 없음"):h("label",{class:"pic"},"사진 고르기",monIn(i)),
-  (more.length>0||!ro&&l.length>0)&&h("div",{class:"mini"},more.map((p,j)=>monTh(i,p,j+1,ro)),!ro&&l.length<MMAX&&h("label",{class:"plus",style:"--n:"+(MMAX-l.length)},h("span",{},"더 넣기"),monIn(i))),
+/* 달 사진은 각자 세 장: pics에 넣은 사람과 함께 저장해요.
+   2026년 12월에 넣은 사람 기록 없이 저장한 사진(photos와 pics의 shared)은 모두 둘째 사람(B)이 고른 것이에요 */
+const MMAX=3,mk=i=>"m"+i,OLD="B",monAll=i=>{const k=mk(i),l=[...(photos[i]?[{id:"main",d:photos[i],w:OLD}]:[]),...pic("shared",k).map(p=>({...p,w:OLD})),...["A","B"].flatMap(w=>pic(w,k).map(p=>({...p,w})))],t=(D.shared.lead||{})[i];return l.sort((a,b)=>(b.id===t)-(a.id===t))},monL=i=>monAll(i).filter(p=>p.w===me());
+async function upMon(i,e){const all=[...e.target.files],y=YEAR,w=me(),k=mk(i),fs=all.slice(0,Math.max(0,MMAX-monL(i).length));e.target.value="";let n=0,bad=0;
+ for(const f of fs){say(MON[i]+" 사진을 올리고 있어요. ("+(n+bad+1)+"/"+fs.length+")");try{const d=await shrink(f,1000,300000);if(YEAR===y&&me()===w&&monL(i).length>=MMAX)break;await setDoc(doc(db,"hoego",y,"pics",w+"_"+k+"_"+Date.now()+Math.random().toString(36).slice(2,6)),{w,k,d});n++}catch(x){bad++}}
+ if(all.length)say(bad?bad+"장은 올리지 못했어요. 다른 사진이나 캡처로 해보세요.":all.length>n?"한 달에 각자 "+MMAX+"장까지 넣을 수 있어요. 앞에서부터 "+n+"장을 넣었어요.":MON[i]+" 사진을 넣었어요.")}
+function rmMon(i,p){if(confirm(MON[i]+" 사진을 뺄까요? 앨범에서도 빠져요."))deleteDoc(p.id==="main"?doc(db,"hoego",YEAR,"photos",String(i)):doc(db,"hoego",YEAR,"pics",p.id)).catch(()=>say("사진을 빼지 못했어요. 다시 해주세요."))}
+const leadMon=(i,p)=>{put("shared",{lead:{[i]:p.id}},true);draw();say("대표 사진을 바꿨어요.")};
+const openMon=(i,p,ro)=>zoom(p.d,!ro&&p.w===me()&&h("button",{class:"ghost",onclick:()=>rmMon(i,p)},"빼기"),!ro&&monAll(i)[0].id!==p.id&&h("button",{class:"ghost",onclick:()=>leadMon(i,p)},"대표로 하기"));
+const by=p=>h("em",{class:"f"+p.w},nm(p.w));
+const monTh=(i,p,j,ro,tag)=>h("button",{class:"th","aria-label":MON[i]+" "+nm(p.w)+"의 사진 "+(j+1)+" 크게 보기",onclick:()=>openMon(i,p,ro)},h("img",{src:p.d,alt:""}),tag&&by(p));
+const monIn=i=>h("input",{type:"file",accept:"image/*",multiple:true,"aria-label":MON[i]+" 내 사진 고르기",onchange:e=>upMon(i,e)});
+function monPic(i){const l=monL(i),left=MMAX-l.length;return h("div",{class:"mp"},l.map((p,j)=>monTh(i,p,j,false)),left>0&&h("label",{class:"plus",style:"--n:"+left},h("span",{},l.length?"사진 더 넣기":MON[i]+" 내 사진 고르기 ("+MMAX+"장까지)"),monIn(i)))}
+function album(ro){const cap=D.shared.cap||{};return h("div",{class:"alb"},MON.map((m,i)=>{const l=monAll(i),more=l.slice(1),can=!ro&&monL(i).length<MMAX,odd=more.length%2;if(ro&&!l.length&&!cap[i])return null;
+ return h("div",{class:"ph"},l.length?h("button",{class:"pic","aria-label":m+" 대표 사진, "+nm(l[0].w)+"의 사진 크게 보기",onclick:()=>openMon(i,l[0],ro)},h("img",{src:l[0].d,alt:""}),by(l[0])):ro?h("div",{class:"pic"},"사진 없음"):h("label",{class:"pic"},"사진 고르기",monIn(i)),
+  (more.length>0||can&&l.length>0)&&h("div",{class:"mini"},more.map((p,j)=>monTh(i,p,j+1,ro,true)),can&&l.length>0&&h("label",{class:"plus"+(odd?"":" w2"),style:"--n:"+(odd?1:2)},h("span",{},"내 사진 넣기"),monIn(i))),
   h("div",{class:"cap"},h("b",{},m),ro?h("div",{class:"hand"},cap[i]):h("input",{type:"text",value:cap[i]||"",placeholder:"한 줄","aria-label":m+" 한 줄",oninput:e=>put("shared",{cap:{[i]:e.target.value}})})))}))}
 /* 들어오는 곳 */
 const DA=[2,2,3,4,5,5,4,3,2,2,3,4],DB=[3,3,2,1,1,2,3,4,5,5,4,3];
@@ -343,7 +345,7 @@ function step(){const f=FLOW[view.p],[ty,q]=f[view.i],last=view.i===f.length-1;l
  if(ty==="done"){const d=q,m=done(me(),d);body=m?[Qs(both(d)?"두 사람의 이야기가 모두 모였어요":nm(you())+"님의 이야기를 기다리고 있어요",both(d)?"나란히 앉아서 같이 열어봐요.":"둘 다 적으면 서로의 글이 저절로 열려요."),stat(d),h("button",{class:"go wide",onclick:()=>go("u"+d)},both(d)?"우리의 이야기 열기":"우리의 회고 먼저 쓰기")]:[Qs(d===1?"한 해를 돌아보느라 수고했어요":"솔직하게 적어줘서 고마워요","아래 버튼을 눌러 다 적었다고 알려주세요. 둘 다 누르면 서로의 글이 열려요."),stat(d),h("button",{class:"go wide",onclick:()=>{put(me(),{done:{[d]:true}},true);draw()}},"다 적었어요"),d===1&&scores(me()).some(Boolean)&&h("div",{style:"margin-top:40px"},cover({size:"m",open:drawn!==view.p+view.i+true+YEAR}))]}
  if(ty==="talk"){const p=pairs(q===1?N1:N2,q);body=both(q)?[Qs(q===1?"서로의 한 해를 들어봐요":"서로의 문장을 읽어봐요"),h("dl",{class:"box roles"},h("dt",{},"말하는 사람"),h("dd",{},q===1?"아래에서 들려주고 싶은 이야기를 하나 골라요.":"아쉬웠던 일은 쓴 사람만 이야기해요."),h("dt",{},"듣는 사람"),h("dd",{},q===1?"\"그때 어떤 마음이었어?\" 하고 물어봐요.":"\"말해줘서 고마워\"로 답해요.")),h("div",{class:"stack"},p.length?p:h("p",{},"적어둔 글이 없어요. 말로 하나씩 들려주세요."))]:[Qs(q===1?"서로의 한 해를 들어봐요":"서로의 문장을 읽어봐요","둘 다 '나의 회고'를 마치면 서로의 글이 여기에 열려요."),stat(q),!done(me(),q)&&h("button",{class:"go wide",onclick:()=>go("m"+q)},"내 글 쓰러 가기")]}
  if(ty==="graph")body=[Qs("우리의 열두 달을 겹쳐봐요","뒤쪽 능선은 "+nm("A")+", 앞쪽 능선은 "+nm("B")+"의 열두 달이에요. "+(both(1)?"겹치니 올해의 표지가 됐어요.":"둘 다 첫째 날을 마치면 여기서 겹쳐져요.")),cover({size:"m",open:drawn!==view.p+view.i+true+YEAR}),h("div",{class:"stack"},graph(),notes())];
- if(ty==="album")body=[Qs("열두 달을 사진으로 남겨요","기분을 고를 때 넣은 사진이 여기 모여 있어요. 한 줄씩 적고, 빈 달은 채우거나 넘어가도 괜찮아요. 사진을 누르면 빼거나 대표를 바꿀 수 있어요."),h("div",{class:"box one"},h("input",{type:"text",id:"ti",value:D.shared.title||"",placeholder:"올해의 제목을 지어요","aria-label":"올해 연감의 제목",oninput:e=>put("shared",{title:e.target.value})})),album(false)];
+ if(ty==="album")body=[Qs("열두 달을 사진으로 남겨요","기분을 고를 때 넣은 사진이 여기 모여 있어요. 한 줄씩 적고, 빈 달은 채우거나 넘어가도 괜찮아요. 사진을 누르면 대표로 하거나, 내가 넣은 사진을 뺄 수 있어요."),h("div",{class:"box one"},h("input",{type:"text",id:"ti",value:D.shared.title||"",placeholder:"올해의 제목을 지어요","aria-label":"올해 연감의 제목",oninput:e=>put("shared",{title:e.target.value})})),album(false)];
  if(ty==="g"){const k=q[0];body=[Qs(q[1],q[2]),paper("f-"+k,mine(k),e=>put(me(),{a:{[k]:e.target.value}}),attach(me(),k),q,nm(you())+"에게")]}
  if(ty==="u"){const k=q[0],us=D.shared.us||{};body=[Qs(q[1],q[2]),k==="utry"&&memo([["아쉬웠던 일",us.usad]]),k==="ube"&&memo([["계속할 것",us.ukeep],["다르게 해볼 것",us.utry]]),paper("f-"+k,(D.shared.us||{})[k]||"",e=>put("shared",{us:{[k]:e.target.value}}),attach("shared",k),q)]}
  if(ty==="prom"){const P=D.shared.prom||{},us=D.shared.us||{},aa=w=>(w===me()||both(2))&&(D[w].a||{}).ask;body=[Qs("새해에 꼭 지킬 약속 세 가지는 무엇인가요?","앞에서 적은 것 중에 골라요. 공유 캘린더에도 바로 넣고, 3월 말과 6월 초에 다시 꺼내봐요."),memo([["둘이 다르게 해볼 것",us.utry],["둘이 계속할 것",us.ukeep],[nm("A")+"의 부탁",aa("A")],[nm("B")+"의 부탁",aa("B")]]),[0,1,2].map(i=>{const p=P[i]||{},s=(k)=>e=>put("shared",{prom:{[i]:{[k]:e.target.value}}});return h("div",{class:"box pm"},h("div",{},h("textarea",{id:"p"+i,class:"s",value:p.t||"",placeholder:["첫 번째 약속","두 번째 약속","세 번째 약속"][i],"aria-label":"약속 "+(i+1),oninput:s("t")})),h("div",{class:"row2"},h("label",{},"맡을 사람",h("input",{type:"text",id:"w"+i,value:p.w||"",oninput:s("w")})),h("label",{},"처음 할 날",h("input",{type:"date",id:"d"+i,value:p.d||"",oninput:s("d")}))))})]}
@@ -353,7 +355,7 @@ function step(){const f=FLOW[view.p],[ty,q]=f[view.i],last=view.i===f.length-1;l
  return[h("div",{class:"ask"},h("header",{class:"qh"},h("div",{class:"bar","aria-hidden":"true"},f.map((_,i)=>h("i",{class:i<=view.i?"y":null}))),h("div",{class:"top"},h("button",{class:"ghost",onclick:()=>go("home")},"처음으로"),h("span",{role:"status"},(view.i+1)+" / "+f.length)),h("div",{class:"qi"},ACT[ty]&&h("p",{class:"act"},ACT[ty]),hd)),h("div",{class:"work"},rest)),
   h("div",{class:"turn"},view.i?h("button",{class:"ghost",onclick:()=>go(view.p,view.i-1)},"이전"):h("span"),!last&&h("button",{class:"go"+(ty==="talk"&&!both(q)?" alt":""),onclick:()=>go(view.p,view.i+1)},ty==="talk"&&!both(q)?"함께 쓰는 질문 먼저 하기":"다음 장"))]}
 /* 모아보기 */
-function all(){const Us=D.shared.us||{},us=U.filter(([k])=>Us[k]||pic("shared",k).length),pr=Object.values(D.shared.prom||{}).filter(p=>p&&p.t),g=pairs(G,1),one=pairs(N1,1),two=pairs(N2,2),any=MON.some((_,i)=>monL(i).length)||Object.values(D.shared.cap||{}).some(Boolean);
+function all(){const Us=D.shared.us||{},us=U.filter(([k])=>Us[k]||pic("shared",k).length),pr=Object.values(D.shared.prom||{}).filter(p=>p&&p.t),g=pairs(G,1),one=pairs(N1,1),two=pairs(N2,2),any=MON.some((_,i)=>monAll(i).length)||Object.values(D.shared.cap||{}).some(Boolean);
  const sec=(t,...c)=>h("section",{class:"sec"},h("h2",{},t),c);
  return[h("div",{class:"top np"},h("button",{class:"ghost",onclick:()=>go("home")},"처음으로")),cover({open:drawn!==view.p+view.i+true+YEAR}),h("div",{style:"margin-top:52px"},big(D.shared.title||nm("A")+", "+nm("B")+"의 한 해")),
   any&&sec("사진으로 남긴 한 해",album(true)),sec("두 사람의 마음",h("div",{class:"stack"},graph())),g.length>0&&sec("서로에게 고마웠던 순간",h("div",{class:"stack"},g)),
