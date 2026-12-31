@@ -128,6 +128,19 @@ textarea::placeholder,input::placeholder{color:#767672;opacity:1}
 .th em,.pic em{max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pic em{position:absolute;left:8px;bottom:8px;padding:2px 10px;border-radius:12px;font-size:13px;font-style:normal;line-height:1.6}em.fA{background:var(--c1);color:var(--ink)}em.fB{background:var(--c2);color:#fff}.mini .w2{aspect-ratio:auto;min-height:48px}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}button.pic{width:100%;padding:0}
 .zb{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px}.zb .ghost{color:#fff}
+/* 달마다 적는 한마디 */
+.lb{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 8px;font-weight:600}.lb span{font-size:13px;font-weight:400;color:var(--mist)}
+.mc{min-height:76px;margin-bottom:18px;padding:8px 12px;border:1px solid #c9c9c3;border-radius:8px;font-size:17px;line-height:1.65}.mc:focus-visible{outline:0;border-color:var(--key)}
+.cm{padding-top:8px}.cm b{display:block;font-size:13px;font-weight:600;color:var(--mist)}.cm b.kA{color:var(--a)}.cm b.kB{color:var(--b)}.cm .hand{font-size:16px;line-height:1.6}.cm .mc{min-height:48px;margin:4px 0 0;padding:6px 10px;font-size:16px;background:#fff}
+/* 홈의 네 단계 */
+.prog{margin-bottom:14px;font-size:19px;font-weight:600;letter-spacing:-.025em}
+.stp{display:grid;grid-template-columns:28px 1fr;gap:2px 10px;width:100%;text-align:left;padding:14px 0;border-top:1px solid #cfcfca}
+.stp>i{grid-row:1/span 4;width:26px;height:26px;border-radius:50%;border:1.5px solid #8f8f89;display:grid;place-items:center;font-size:14px;font-style:normal;font-weight:600;line-height:1}
+.stp>*{grid-column:2}.stp>i{grid-column:1}.stp b{font-weight:600}.stp span{font-size:15px;color:var(--mist)}
+.stp.y>i{background:var(--key);border-color:var(--key);color:#fff}
+.stp.now{margin:6px 0 14px;padding:18px 16px;background:#fff;border:1.5px solid var(--key);border-radius:10px}.stp.now>i{border-color:var(--key);color:var(--key)}.stp.now b{font-size:18px}.stp.now+.stp{border-top:0}
+.stp .go{justify-self:start;margin-top:10px;font-size:16px;color:#fff}.stp .ok{color:var(--key);font-weight:600}
+.solo{padding-top:22px}
 /* 둘이 함께 */
 .stack{margin-top:26px}
 .pr{padding:18px 0;border-top:1px solid var(--line)}
@@ -176,8 +189,8 @@ const MON=[...Array(12)].map((_,i)=>i+1+"월"),LK=()=>"hoego-"+YEAR;
 /* 12월이 되면 그해의 회고가 새로 열려요 */
 const NOW=new Date(),LAST=Math.max(FIRST,NOW.getMonth()===11?NOW.getFullYear():NOW.getFullYear()-1),nx=()=>+YEAR+1;YEAR=String(LAST);
 /* [저장 이름, 질문, 적는 법, 모아볼 때의 제목, 예시 답, 첫 문장]
-   첫째 날: 기억 꺼내기(달) -> 영역별로 있었던 일 + 그때 마음
-   둘째 날: 문장 완성(잘한 선택, 용기, 발견) -> KPT(계속할 것, 아쉬운 것, 해볼 것) -> 내년의 나 */
+   1단계: 기억 꺼내기(달) -> 영역별로 있었던 일 + 그때 마음
+   2단계: 문장 완성(잘한 선택, 용기, 발견) -> KPT(계속할 것, 아쉬운 것, 해볼 것) -> 내년의 나 */
 const N1=[
  ["work","올해 일하면서 가장 기억에 남는 일은 무엇인가요?","있었던 일 하나와, 그때 든 마음을 같이 적어요.","일","큰 발표를 맡았던 날. 며칠 전부터 떨렸는데, 끝나고 나니 뿌듯했다.",["가장 뿌듯했던 일은 ","가장 지쳤던 일은 "]],
  ["body","올해 몸과 마음이 가장 좋았던 때와 힘들었던 때는 언제인가요?","힘들 때 도움이 된 것이 있으면 그것도 적어요.","몸과 마음","봄에 매일 걸을 때 제일 좋았고, 여름에 잠을 설칠 때 힘들었다. 일찍 불을 끄니 나아졌다.",["좋았던 때는 ","힘들었던 때는 ","그때 도움이 된 것은 "]],
@@ -242,7 +255,12 @@ const isP=k=>L.priv[k]!=null,mine=k=>isP(k)?L.priv[k]:(D[me()].a||{})[k]||"",don
 const scores=w=>MON.map((_,i)=>Math.min(5,Math.max(0,Number((D[w].m||{})[i])||0)));
 const josa=(n)=>{const c=n.charCodeAt(n.length-1)-44032;return c>=0&&c<11172&&c%28?"이":""};
 let view={p:"home",i:0},mon=0;
-const go=(p,i=0)=>{flush();view={p,i};mon=0;draw();scrollTo(0,0)};
+const go=(p,i=0,m=0)=>{flush();view={p,i};mon=m;draw();scrollTo(0,0)};
+/* 혼자 쓰는 단계는 아직 안 적은 곳부터 이어서 열어요 */
+const resume=d=>{const f=FLOW["m"+d],i=f.findIndex(([ty,q])=>ty==="q"?!has(q[0]):ty==="months"?!scores(me()).every(Boolean):true);go("m"+d,i,Math.max(0,scores(me()).findIndex(v=>!v)))};
+const begun=d=>count(d)[0]>0||d===1&&MON.some((_,i)=>scores(me())[i]||(D[me()].c||{})[i]||monL(i).length),
+ prog=d=>d===1?"달 "+scores(me()).filter(Boolean).length+"/12, 질문 "+N1.filter(q=>has(q[0])).length+"/"+N1.length:"질문 "+count(2).join("/");
+const fin=d=>!!(D.shared.fin||{})[d];
 const big=(t,tag="h1")=>h(tag,{class:"big"},t);
 /* 질문마다 붙이는 사진 */
 const PMAX=4,pic=(w,k)=>pics[w+"_"+k]||[],has=k=>!!mine(k)||pic(me(),k).length>0;
@@ -293,10 +311,12 @@ const by=p=>h("em",{class:"f"+p.w},nm(p.w));
 const monTh=(i,p,j,ro,tag)=>h("button",{class:"th","aria-label":MON[i]+" "+nm(p.w)+"의 사진 "+(j+1)+" 크게 보기",onclick:()=>openMon(i,p,ro)},h("img",{src:p.d,alt:""}),tag&&by(p));
 const monIn=i=>h("input",{type:"file",accept:"image/*",multiple:true,"aria-label":MON[i]+" 내 사진 고르기",onchange:e=>upMon(i,e)});
 function monPic(i){const l=monL(i),left=MMAX-l.length;return h("div",{class:"mp"},l.map((p,j)=>monTh(i,p,j,false)),left>0&&h("label",{class:"plus",style:"--n:"+left},h("span",{},l.length?"사진 더 넣기":MON[i]+" 내 사진 고르기 ("+MMAX+"장까지)"),monIn(i)))}
-function album(ro){const cap=D.shared.cap||{};return h("div",{class:"alb"},MON.map((m,i)=>{const l=monAll(i),more=l.slice(1),can=!ro&&monL(i).length<MMAX,odd=more.length%2;if(ro&&!l.length&&!cap[i])return null;
+function album(ro){const cap=D.shared.cap||{};return h("div",{class:"alb"},MON.map((m,i)=>{const l=monAll(i),more=l.slice(1),can=!ro&&monL(i).length<MMAX,odd=more.length%2,cw=w=>(D[w].c||{})[i]||"";if(ro&&!l.length&&!cap[i]&&!cw("A")&&!cw("B"))return null;
  return h("div",{class:"ph"},l.length?h("button",{class:"pic","aria-label":m+" 대표 사진, "+nm(l[0].w)+"의 사진 크게 보기",onclick:()=>openMon(i,l[0],ro)},h("img",{src:l[0].d,alt:""}),by(l[0])):ro?h("div",{class:"pic"},"사진 없음"):h("label",{class:"pic"},"사진 고르기",monIn(i)),
   (more.length>0||can&&l.length>0)&&h("div",{class:"mini"},more.map((p,j)=>monTh(i,p,j+1,ro,true)),can&&l.length>0&&h("label",{class:"plus"+(odd?"":" w2"),style:"--n:"+(odd?1:2)},h("span",{},"내 사진 넣기"),monIn(i))),
-  h("div",{class:"cap"},h("b",{},m),ro?h("div",{class:"hand"},cap[i]):h("input",{type:"text",value:cap[i]||"",placeholder:"한 줄","aria-label":m+" 한 줄",oninput:e=>put("shared",{cap:{[i]:e.target.value}})})))}))}
+  h("div",{class:"cap"},h("b",{},m)),
+  ["A","B"].map(w=>!ro&&w===me()?h("div",{class:"cm"},h("b",{class:"k"+w},nm(w)),h("textarea",{class:"mc",placeholder:"이 달엔 무슨 일이 있었나요?","aria-label":m+" 내 한마디",value:cw(w),oninput:e=>put(w,{c:{[i]:e.target.value}})})):cw(w)&&h("div",{class:"cm"},h("b",{class:"k"+w},nm(w)),h("p",{class:"hand"},cw(w)))),
+  cap[i]&&h("div",{class:"cm"},h("b",{},"둘이 적은 한 줄"),ro?h("p",{class:"hand"},cap[i]):h("textarea",{class:"mc","aria-label":m+" 둘이 적은 한 줄",value:cap[i],oninput:e=>put("shared",{cap:{[i]:e.target.value}})})))}))}
 /* 들어오는 곳 */
 const DA=[2,2,3,4,5,5,4,3,2,2,3,4],DB=[3,3,2,1,1,2,3,4,5,5,4,3];
 function login(){const p=h("input",{type:"password",id:"pw",autocomplete:"current-password",placeholder:"우리집 비밀번호","aria-label":"우리집 비밀번호"});const f=h("form",{onsubmit:async e=>{e.preventDefault();const b=f.querySelector("button");b.disabled=true;try{await signInWithEmailAndPassword(auth,ACCOUNT,p.value)}catch(x){b.disabled=false;say(/network/.test(x.code)?"인터넷 연결을 확인해 주세요.":/too-many/.test(x.code)?"여러 번 틀렸어요. 잠시 뒤에 다시 해주세요.":/operation-not-allowed|configuration/.test(x.code)?"파이어베이스에서 이메일 로그인을 켜주세요.":"비밀번호가 맞지 않아요.")}}},h("div",{class:"write f"},p),h("button",{class:"go",style:"margin-top:20px"},"열기"));
@@ -316,46 +336,52 @@ function who(){return[h("div",{style:"margin:auto 0"},big("지금 쓰는 사람�
 function openYear(y){if(String(y)===YEAR)return;flush();const m=L.me;YEAR=String(y);L={me:m,priv:{}};try{const o=JSON.parse(localStorage.getItem(LK())||"{}");L.priv=o.priv||{}}catch(e){}saveL();D={A:{},B:{},shared:{}};photos={};pics={};view={p:"home",i:0};shown=false;listen()}
 /* 표지와 목차 */
 function count(d){const q=d===1?N1:N2,n=q.filter(x=>has(x[0])).length+(d===1&&scores(me()).every(Boolean)?1:0);return[n,q.length+(d===1?1:0)]}
+/* 홈은 네 단계: 혼자 둘, 둘이 둘. 혼자 하는 단계는 각자, 둘이 하는 단계는 한 사람이 마치기를 눌러요 */
+const STEP=[["m",1,"혼자, 한 해 돌아보기","달마다 사진과 한마디, 질문 "+N1.length+"개"],["m",2,"혼자, 나와 내년 생각하기","질문 "+N2.length+"개"],["u",1,"둘이, 서로의 한 해 열어보기","서로의 글 읽기, 앨범, 고마움 편지 "+G.length+"개"],["u",2,"둘이, 우리와 내년 약속하기","서로의 글 읽기, 질문 "+U.length+"개, 약속 3개, 손편지"]];
+function steps(){const end=([t,d])=>t==="m"?both(d):fin(d),mineEnd=([t,d])=>t==="m"?done(me(),d):fin(d),n=STEP.filter(end).length,now=STEP.findIndex(x=>!mineEnd(x));
+ return h("section",{},h("h2",{class:"prog"},n===STEP.length?"네 단계를 모두 마쳤어요":"4단계 중 "+n+"단계를 마쳤어요"),STEP.map((x,i)=>{const[t,d,ti,s]=x,y=end(x),cur=i===now,k=t==="m"&&begun(d),wait=t==="u"&&!both(d);
+  return h("button",{class:"stp"+(y?" y":"")+(cur?" now":""),"aria-current":cur?"step":null,onclick:()=>t==="u"||done(me(),d)?go(t+d):resume(d)},h("i",{"aria-hidden":"true"},y?"✓":String(i+1)),h("b",{},(i+1)+"단계. "+ti),h("span",{},s),
+   t==="m"?h("span",{class:y?"ok":null},["A","B"].map(w=>nm(w)+(done(w,d)?" 완료":w===me()?" "+prog(d):" 쓰는 중")).join(" · ")):y&&h("span",{class:"ok"},"완료"),
+   cur&&(wait?h("span",{},"두 사람 모두 "+d+"단계를 마치면 시작할 수 있어요"):h("span",{class:"go"},k?"이어 쓰기":"시작하기")))}))}
 function home(){const row=(t,s,on,fn)=>h("button",{class:"pick"+(on?" on":""),disabled:!fn,onclick:fn},h("span",{},t),h("span",{},s));
- const part=(d,t)=>{const[n,all]=count(d),m=done(me(),d),y=done(you(),d),b=both(d);return h("section",{class:"day"},h("h2",{},t),
-  row("나의 회고",m?"다 적었어요":n?all+"개 중 "+n+"개 적었어요":"시작하기",!m,()=>{const f=FLOW["m"+d],i=f.findIndex(([ty,q])=>ty==="q"?!has(q[0]):ty==="months"?!scores(me()).every(Boolean):true);go("m"+d,m?0:i)}),
-  row("우리의 회고",b?"함께 열어보기":(d===1?G.some(q=>has(q[0])):U.some(([k])=>(D.shared.us||{})[k]||pic("shared",k).length))?"이어 쓰기":"시작하기",true,()=>go("u"+d)))};
  const ys=[];for(let y=LAST;y>=FIRST;y--){const on=String(y)===YEAR,o=past[y]||{A:{},B:{}},ok=on||["A","B"].every(w=>(o[w].done||{})[1]),m=w=>on?ridge(w,true):ok||w===me()?MON.map((_,i)=>Number((o[w].m||{})[i])||0):NO;ys.push(h("button",{"aria-current":on?"page":null,"aria-label":y+"년 책",onclick:()=>openYear(y)},book(y,m("A"),m("B"),{size:"s"}),h("em",{},String(y))))}
  const shelf=h("section",{},h("div",{class:"shelf",role:"group","aria-label":"해마다 쌓인 책"},+YEAR===LAST&&LAST>FIRST?ys.slice(1):ys,h("div",{class:"next"},h("div",{class:"slot"}),(LAST+1)+", 12월에")));
  const P=Object.values(prev.shared.prom||{}).filter(p=>p&&p.t),W=(prev.shared.us||{}).ube,I=(prev[me()].a||{}).be;
- const d1=done(me(),1),d2=done(me(),2),us=Object.values(D.shared.us||{}).some(Boolean),resume=d=>{const f=FLOW["m"+d],i=f.findIndex(([ty,q])=>ty==="q"?!has(q[0]):ty==="months"?!scores(me()).every(Boolean):true);go("m"+d,i)};
- const nxt=!d1?[count(1)[0]?"이어 쓰기":"쓰기 시작",()=>resume(1)]:both(1)&&!G.some(q=>has(q[0]))&&!d2?["함께 열기",()=>go("u1")]:!d2?["이어 쓰기",()=>resume(2)]:both(2)&&!us?["함께 열기",()=>go("u2")]:both(1)?["펼쳐보기",()=>go("all")]:null;
  return[cover({tag:"h1",open:!shown||drawn!==view.p+view.i+true+YEAR,hint:"열두 달을 적으면 우리만의 표지가 그려져요"}),
-  h("div",{class:"ttl"},h("p",{class:"big"},D.shared.title||nm("A")+", "+nm("B")+"의 한 해"),nxt&&h("button",{class:"go",onclick:nxt[1]},nxt[0])),
+  h("div",{class:"ttl"},h("p",{class:"big"},D.shared.title||nm("A")+", "+nm("B")+"의 한 해")),steps(),
   LAST>FIRST&&shelf,
   (P.length||W||I)&&h("section",{class:"day"},h("h2",{},"작년의 우리가 남긴 말"),I&&h("p",{class:"hand",style:"margin-top:10px"},I),W&&h("p",{class:"hand",style:"margin-top:10px"},W),P.map(p=>h("p",{class:"hand",style:"margin-top:10px"},p.t)),h("p",{class:"soft",style:"margin:10px 0"},"얼마나 가까워졌는지 떠올리며 시작해요.")),
-  part(1,"첫째 날, 돌아보고 고마워하기"),part(2,"둘째 날, 반성하고 준비하기"),
-  h("section",{class:"day"},h("h2",{},YEAR+"년 모아보기"),row("완성된 한 권",both(1)?"펼쳐보기":"첫째 날을 마치면 열려요",both(1),both(1)?()=>go("all"):null)),
+  h("section",{class:"day"},h("h2",{},"모아보기"),row("우리 앨범","사진과 한마디 보기",true,()=>go("alb")),row("완성된 한 권",both(1)?"펼쳐보기":"둘 다 1단계를 마치면 열려요",both(1),both(1)?()=>go("all"):null)),
   LAST===FIRST&&h("section",{class:"day",style:"padding-bottom:0"},h("h2",{style:"margin-bottom:14px"},"해마다 한 권씩"),shelf),
   h("div",{class:"day",style:"display:flex;justify-content:space-between;font-size:15px"},h("button",{class:"ghost",onclick:()=>{L.me="";saveL();draw()}},h("span",{class:"sw"},face(me(),"t"),nm(me())+", 사용자 바꾸기")),h("button",{class:"ghost",onclick:()=>{flush();signOut(auth)}},"잠그기"))]}
+/* 앨범: 3단계 안에서도, 홈에서 바로도 같은 내용을 열어요 */
+const albumBody=()=>[[h("h1",{class:"big",id:"q"},"열두 달을 사진으로 남겨요"),h("p",{class:"tip"},"기분을 고를 때 넣은 사진과 한마디가 여기 모여 있어요. 사진을 누르면 대표로 하거나, 내가 넣은 사진을 뺄 수 있어요.")],h("div",{class:"box one"},h("input",{type:"text",id:"ti",value:D.shared.title||"",placeholder:"올해의 제목을 지어요","aria-label":"올해 연감의 제목",oninput:e=>put("shared",{title:e.target.value})})),album(false)];
+function albumPage(){const[hd,...rest]=albumBody();return[h("div",{class:"solo"},h("div",{class:"top"},h("button",{class:"ghost",onclick:()=>go("home")},"처음으로")),hd,h("div",{class:"work"},rest))]}
 /* 한 장씩 */
 const LV=["조금 힘든","흐린","잔잔한","따뜻한","아주 환한"];
-const ACT={q:"혼자 적어요",months:"하나씩 골라요",talk:"둘이 이야기해요",graph:"같이 봐요",album:"사진을 골라요",g:"편지처럼 적어요",u:"둘이 같이 적어요",prom:"둘이 같이 정해요",letter:"종이에 손으로 써요"};
+const ACT={q:"혼자 적어요",months:"혼자 적어요",talk:"둘이 이야기해요",graph:"같이 봐요",album:"사진을 골라요",g:"편지처럼 적어요",u:"둘이 같이 적어요",prom:"둘이 같이 정해요",letter:"종이에 손으로 써요"};
 /* 두 사람이 어디까지 썼는지 */
 function stat(d){const[n,all]=count(d);return h("div",{class:"box stat"},["A","B"].map(k=>{const o=done(k,d);return h("div",{class:o?"ok":null},face(k,"t"),h("b",{},nm(k)),h("span",{},o?"다 적었어요":k===me()?(n?all+"개 중 "+n+"개 적었어요":"아직 안 적었어요"):"아직 쓰는 중이에요"))}))}
 function step(){const f=FLOW[view.p],[ty,q]=f[view.i],last=view.i===f.length-1;let body,small=false;
  const Qs=(t,s)=>[h("h1",{class:"big",id:"q"},tx(t)),s&&h("p",{class:"tip"},s)];
  if(ty==="q"){const k=q[0];body=[Qs(q[1],q[2]),k==="try"&&memo([["아쉬웠던 일",mine("redo")]]),k==="be"&&memo([["계속할 것",mine("keep")],["다르게 해볼 것",mine("try")]]),paper("f-"+k,mine(k),e=>{const v=e.target.value;if(isP(k)){L.priv[k]=v;saveL()}else put(me(),{a:{[k]:v}})},!isP(k)&&attach(me(),k),q),h("label",{class:"keep"},h("input",{type:"checkbox",checked:isP(k),onchange:e=>{const v=$("f-"+k).value,l=pic(me(),k);if(e.target.checked){if(l.length&&!confirm("나만 간직하면 이 질문에 넣은 사진 "+l.length+"장은 지워져요. 계속할까요?")){e.target.checked=false;return}l.forEach(p=>deleteDoc(doc(db,"hoego",YEAR,"pics",p.id)).catch(()=>say("사진을 지우지 못했어요. 다시 해주세요.")));L.priv[k]=v;saveL();put(me(),{a:{[k]:""}},true)}else{delete L.priv[k];saveL();put(me(),{a:{[k]:v}},true)}draw()}}),"나만 간직하기 (글만, 이 휴대폰에만 남아요)")]}
- if(ty==="months"){const sc=scores(me());const c=document.createElement("div");c.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+hill(sc,82,18)+'" fill="var(--c'+(me()==="A"?1:2)+')"/></svg>';body=[Qs(MON[mon]+"은 어떤 달이었나요?","사진첩에서 "+MON[mon]+"을 찾아 고르고, 그달의 기분을 골라요. 사진은 둘이 함께 보는 앨범에 바로 들어가요."),h("div",{class:"box pickm"},monPic(mon),h("div",{class:"lv",role:"group","aria-label":MON[mon]+"의 기분"},LV.map((t,j)=>h("button",{"aria-pressed":String(sc[mon]===j+1),onclick:()=>{put(me(),{m:{[mon]:j+1}});if(mon<11)mon++;draw()}},h("u",{style:"--h:"+(j+1)}),t))),h("div",{class:"hl"},c.firstChild,!sc.some(Boolean)&&h("p",{},"고를 때마다 여기에 능선이 그려져요")),h("div",{class:"mons",role:"group","aria-label":"달 고르기"},MON.map((m,i)=>h("button",{class:(sc[i]?"y":"")+(monL(i).length?" p":""),"aria-pressed":String(mon===i),"aria-label":m+(sc[i]?", "+LV[sc[i]-1]:", 아직 안 골랐어요")+(monL(i).length?", 사진 "+monL(i).length+"장":""),onclick:()=>{mon=i;draw()}},String(i+1)))))]}
- if(ty==="done"){const d=q,m=done(me(),d);body=m?[Qs(both(d)?"두 사람의 이야기가 모두 모였어요":nm(you())+"님의 이야기를 기다리고 있어요",both(d)?"나란히 앉아서 같이 열어봐요.":"둘 다 적으면 서로의 글이 저절로 열려요."),stat(d),h("button",{class:"go wide",onclick:()=>go("u"+d)},both(d)?"우리의 이야기 열기":"우리의 회고 먼저 쓰기")]:[Qs(d===1?"한 해를 돌아보느라 수고했어요":"솔직하게 적어줘서 고마워요","아래 버튼을 눌러 다 적었다고 알려주세요. 둘 다 누르면 서로의 글이 열려요."),stat(d),h("button",{class:"go wide",onclick:()=>{put(me(),{done:{[d]:true}},true);draw()}},"다 적었어요"),d===1&&scores(me()).some(Boolean)&&h("div",{style:"margin-top:40px"},cover({size:"m",open:drawn!==view.p+view.i+true+YEAR}))]}
- if(ty==="talk"){const p=pairs(q===1?N1:N2,q);body=both(q)?[Qs(q===1?"서로의 한 해를 들어봐요":"서로의 문장을 읽어봐요"),h("dl",{class:"box roles"},h("dt",{},"말하는 사람"),h("dd",{},q===1?"아래에서 들려주고 싶은 이야기를 하나 골라요.":"아쉬웠던 일은 쓴 사람만 이야기해요."),h("dt",{},"듣는 사람"),h("dd",{},q===1?"\"그때 어떤 마음이었어?\" 하고 물어봐요.":"\"말해줘서 고마워\"로 답해요.")),h("div",{class:"stack"},p.length?p:h("p",{},"적어둔 글이 없어요. 말로 하나씩 들려주세요."))]:[Qs(q===1?"서로의 한 해를 들어봐요":"서로의 문장을 읽어봐요","둘 다 '나의 회고'를 마치면 서로의 글이 여기에 열려요."),stat(q),!done(me(),q)&&h("button",{class:"go wide",onclick:()=>go("m"+q)},"내 글 쓰러 가기")]}
- if(ty==="graph")body=[Qs("우리의 열두 달을 겹쳐봐요","뒤쪽 능선은 "+nm("A")+", 앞쪽 능선은 "+nm("B")+"의 열두 달이에요. "+(both(1)?"겹치니 올해의 표지가 됐어요.":"둘 다 첫째 날을 마치면 여기서 겹쳐져요.")),cover({size:"m",open:drawn!==view.p+view.i+true+YEAR}),h("div",{class:"stack"},graph(),notes())];
- if(ty==="album")body=[Qs("열두 달을 사진으로 남겨요","기분을 고를 때 넣은 사진이 여기 모여 있어요. 한 줄씩 적고, 빈 달은 채우거나 넘어가도 괜찮아요. 사진을 누르면 대표로 하거나, 내가 넣은 사진을 뺄 수 있어요."),h("div",{class:"box one"},h("input",{type:"text",id:"ti",value:D.shared.title||"",placeholder:"올해의 제목을 지어요","aria-label":"올해 연감의 제목",oninput:e=>put("shared",{title:e.target.value})})),album(false)];
+ if(ty==="months"){const sc=scores(me());const c=document.createElement("div");c.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+hill(sc,82,18)+'" fill="var(--c'+(me()==="A"?1:2)+')"/></svg>';body=[Qs(MON[mon]+"은 어떤 달이었나요?","비워두고 넘어가도 괜찮아요."),h("div",{class:"box pickm"},h("p",{class:"lb"},"사진",h("span",{},"앨범에서 바로 함께 봐요")),monPic(mon),h("p",{class:"lb",id:"mcl"},"이 달엔 무슨 일이 있었나요?",h("span",{},"앨범에서 바로 함께 봐요")),h("textarea",{class:"mc",id:"mc-"+mon,"aria-labelledby":"mcl",placeholder:"예) 둘이 처음으로 캠핑을 갔다.",value:(D[me()].c||{})[mon]||"",oninput:(i=>e=>put(me(),{c:{[i]:e.target.value}}))(mon)}),h("p",{class:"lb"},"그달의 기분",h("span",{},"둘 다 1단계를 마치면 서로 보여요")),h("div",{class:"lv",role:"group","aria-label":MON[mon]+"의 기분"},LV.map((t,j)=>h("button",{"aria-pressed":String(sc[mon]===j+1),onclick:()=>{put(me(),{m:{[mon]:j+1}});draw()}},h("u",{style:"--h:"+(j+1)}),t))),h("div",{class:"hl"},c.firstChild,!sc.some(Boolean)&&h("p",{},"고를 때마다 여기에 능선이 그려져요")),h("div",{class:"mons",role:"group","aria-label":"달 고르기"},MON.map((m,i)=>h("button",{class:(sc[i]?"y":"")+(monL(i).length?" p":""),"aria-pressed":String(mon===i),"aria-label":m+(sc[i]?", "+LV[sc[i]-1]:", 아직 안 골랐어요")+(monL(i).length?", 사진 "+monL(i).length+"장":""),onclick:()=>go(view.p,view.i,i)},String(i+1)))))]}
+ if(ty==="done"){const d=q,m=done(me(),d),nx2=d===1&&!done(me(),2);body=m?[Qs(d+"단계를 마쳤어요",both(d)?"두 사람 모두 마쳐서 서로의 글이 열렸어요.":nm(you())+"님도 마치면 서로의 글이 열려요."),stat(d),h("button",{class:"go wide",onclick:()=>nx2?resume(2):go("home")},nx2?"2단계로 가기":"처음 화면으로")]:[Qs(d===1?"한 해를 돌아보느라 수고했어요":"솔직하게 적어줘서 고마워요","아래 버튼을 누르면 "+d+"단계가 끝나요. 마친 뒤에도 고칠 수 있어요."),stat(d),h("button",{class:"go wide",onclick:()=>{put(me(),{done:{[d]:true}},true);draw()}},d+"단계 마치기"),d===1&&scores(me()).some(Boolean)&&h("div",{style:"margin-top:40px"},cover({size:"m",open:drawn!==view.p+view.i+true+YEAR}))]}
+ if(ty==="talk"){const p=pairs(q===1?N1:N2,q);body=both(q)?[Qs(q===1?"서로의 한 해를 들어봐요":"서로의 문장을 읽어봐요"),h("dl",{class:"box roles"},h("dt",{},"말하는 사람"),h("dd",{},q===1?"아래에서 들려주고 싶은 이야기를 하나 골라요.":"아쉬웠던 일은 쓴 사람만 이야기해요."),h("dt",{},"듣는 사람"),h("dd",{},q===1?"\"그때 어떤 마음이었어?\" 하고 물어봐요.":"\"말해줘서 고마워\"로 답해요.")),h("div",{class:"stack"},p.length?p:h("p",{},"적어둔 글이 없어요. 말로 하나씩 들려주세요."))]:[Qs(q===1?"서로의 한 해를 들어봐요":"서로의 문장을 읽어봐요","둘 다 "+q+"단계를 마치면 서로의 글이 여기에 열려요."),stat(q),!done(me(),q)&&h("button",{class:"go wide",onclick:()=>go("m"+q)},"내 글 쓰러 가기")]}
+ if(ty==="graph")body=[Qs("우리의 열두 달을 겹쳐봐요","뒤쪽 능선은 "+nm("A")+", 앞쪽 능선은 "+nm("B")+"의 열두 달이에요. "+(both(1)?"겹치니 올해의 표지가 됐어요.":"둘 다 1단계를 마치면 여기서 겹쳐져요.")),cover({size:"m",open:drawn!==view.p+view.i+true+YEAR}),h("div",{class:"stack"},graph(),notes())];
+ if(ty==="album")body=albumBody();
  if(ty==="g"){const k=q[0];body=[Qs(q[1],q[2]),paper("f-"+k,mine(k),e=>put(me(),{a:{[k]:e.target.value}}),attach(me(),k),q,nm(you())+"에게")]}
  if(ty==="u"){const k=q[0],us=D.shared.us||{};body=[Qs(q[1],q[2]),k==="utry"&&memo([["아쉬웠던 일",us.usad]]),k==="ube"&&memo([["계속할 것",us.ukeep],["다르게 해볼 것",us.utry]]),paper("f-"+k,(D.shared.us||{})[k]||"",e=>put("shared",{us:{[k]:e.target.value}}),attach("shared",k),q)]}
  if(ty==="prom"){const P=D.shared.prom||{},us=D.shared.us||{},aa=w=>(w===me()||both(2))&&(D[w].a||{}).ask;body=[Qs("새해에 꼭 지킬 약속 세 가지는 무엇인가요?","앞에서 적은 것 중에 골라요. 공유 캘린더에도 바로 넣고, 3월 말과 6월 초에 다시 꺼내봐요."),memo([["둘이 다르게 해볼 것",us.utry],["둘이 계속할 것",us.ukeep],[nm("A")+"의 부탁",aa("A")],[nm("B")+"의 부탁",aa("B")]]),[0,1,2].map(i=>{const p=P[i]||{},s=(k)=>e=>put("shared",{prom:{[i]:{[k]:e.target.value}}});return h("div",{class:"box pm"},h("div",{},h("textarea",{id:"p"+i,class:"s",value:p.t||"",placeholder:["첫 번째 약속","두 번째 약속","세 번째 약속"][i],"aria-label":"약속 "+(i+1),oninput:s("t")})),h("div",{class:"row2"},h("label",{},"맡을 사람",h("input",{type:"text",id:"w"+i,value:p.w||"",oninput:s("w")})),h("label",{},"처음 할 날",h("input",{type:"date",id:"d"+i,value:p.d||"",oninput:s("d")}))))})]}
  if(ty==="letter")body=[Qs("이제 휴대폰을 내려놓고, 편지를 써요",nx()+"년 12월의 내가 지금의 우리에게 보내는 편지예요."),h("div",{class:"box ex"},h("b",{},"이렇게 시작해봐요"),h("p",{class:"hand"},nx()+"년 12월의 우리는 요즘 이렇게 지내."),h("p",{class:"hand"},"올해 가장 잘한 일은"),h("p",{class:"hand"},YEAR+"년의 우리에게 해주고 싶은 말은")),h("p",{style:"margin-top:20px"},"다 쓰면 서로 읽지 않고 한 봉투에 넣어, 내년 이맘때 같이 열어요.")];
- if(ty==="bye")body=[Qs(q===1?"첫째 날을 마쳤어요":YEAR+"년, 고생 많았어요. 새해에도 잘 부탁해요",q===1?"내일은 새해의 우리를 이야기해요. 오늘은 푹 쉬어요.":"두 사람이 남긴 한 해를 천천히 다시 봐요."),h("div",{style:"margin-top:24px"},h("button",{class:"go",onclick:()=>go(q===1?"home":"all")},q===1?"처음으로":YEAR+"년 펼쳐보기")),h("div",{style:"margin-top:44px"},cover({open:true}))];
+ if(ty==="bye"){const f=fin(q),no=q+2;body=[Qs(q===2?YEAR+"년, 고생 많았어요. 새해에도 잘 부탁해요":f?"3단계를 마쳤어요":"서로의 한 해를 함께 열어봤어요",!both(q)?"두 사람 모두 "+q+"단계를 마친 뒤에 "+no+"단계를 마칠 수 있어요.":f?(q===1?"이제 우리와 내년을 이야기할 차례예요.":"네 단계를 모두 마쳤어요. 두 사람이 남긴 한 해를 천천히 다시 봐요."):"한 사람만 눌러도 두 사람 모두 마친 걸로 표시돼요."),
+  !both(q)?stat(q):h("button",{class:"go wide",onclick:()=>{if(f)return go(q===1?"u2":"all");put("shared",{fin:{[q]:true}},true);draw()}},f?(q===1?"4단계로 가기":YEAR+"년 펼쳐보기"):no+"단계 마치기"),h("div",{style:"margin-top:44px"},cover({open:drawn!==view.p+view.i+true+YEAR}))]}
  const[hd,...rest]=body;
- return[h("div",{class:"ask"},h("header",{class:"qh"},h("div",{class:"bar","aria-hidden":"true"},f.map((_,i)=>h("i",{class:i<=view.i?"y":null}))),h("div",{class:"top"},h("button",{class:"ghost",onclick:()=>go("home")},"처음으로"),h("span",{role:"status"},(view.i+1)+" / "+f.length)),h("div",{class:"qi"},ACT[ty]&&h("p",{class:"act"},ACT[ty]),hd)),h("div",{class:"work"},rest)),
-  h("div",{class:"turn"},view.i?h("button",{class:"ghost",onclick:()=>go(view.p,view.i-1)},"이전"):h("span"),!last&&h("button",{class:"go"+(ty==="talk"&&!both(q)?" alt":""),onclick:()=>go(view.p,view.i+1)},ty==="talk"&&!both(q)?"함께 쓰는 질문 먼저 하기":"다음 장"))]}
+ return[h("div",{class:"ask"},h("header",{class:"qh"},h("div",{class:"bar","aria-hidden":"true"},f.map((_,i)=>h("i",{class:i<=view.i?"y":null}))),h("div",{class:"top"},h("button",{class:"ghost",onclick:()=>go("home")},"처음으로"),h("span",{role:"status"},ty==="months"?(mon+1)+" / 12월":(view.i+1)+" / "+f.length)),h("div",{class:"qi"},ACT[ty]&&h("p",{class:"act"},ACT[ty]),hd)),h("div",{class:"work"},rest)),
+  ty==="months"?h("div",{class:"turn"},mon?h("button",{class:"ghost",onclick:()=>go(view.p,view.i,mon-1)},"이전 달"):h("span"),h("button",{class:"go",onclick:()=>mon<11?go(view.p,view.i,mon+1):go(view.p,view.i+1)},mon<11?MON[mon+1]+"로":"질문으로")):
+  h("div",{class:"turn"},view.i?h("button",{class:"ghost",onclick:()=>go(view.p,view.i-1,f[view.i-1][0]==="months"?11:0)},"이전"):h("span"),!last&&h("button",{class:"go"+(ty==="talk"&&!both(q)?" alt":""),onclick:()=>go(view.p,view.i+1)},ty==="talk"&&!both(q)?"함께 쓰는 질문 먼저 하기":"다음 장"))]}
 /* 모아보기 */
-function all(){const Us=D.shared.us||{},us=U.filter(([k])=>Us[k]||pic("shared",k).length),pr=Object.values(D.shared.prom||{}).filter(p=>p&&p.t),g=pairs(G,1),one=pairs(N1,1),two=pairs(N2,2),any=MON.some((_,i)=>monAll(i).length)||Object.values(D.shared.cap||{}).some(Boolean);
+function all(){const Us=D.shared.us||{},us=U.filter(([k])=>Us[k]||pic("shared",k).length),pr=Object.values(D.shared.prom||{}).filter(p=>p&&p.t),g=pairs(G,1),one=pairs(N1,1),two=pairs(N2,2),any=MON.some((_,i)=>monAll(i).length)||[D.shared.cap,D.A.c,D.B.c].some(o=>Object.values(o||{}).some(Boolean));
  const sec=(t,...c)=>h("section",{class:"sec"},h("h2",{},t),c);
  return[h("div",{class:"top np"},h("button",{class:"ghost",onclick:()=>go("home")},"처음으로")),cover({open:drawn!==view.p+view.i+true+YEAR}),h("div",{style:"margin-top:52px"},big(D.shared.title||nm("A")+", "+nm("B")+"의 한 해")),
   any&&sec("사진으로 남긴 한 해",album(true)),sec("두 사람의 마음",h("div",{class:"stack"},graph())),g.length>0&&sec("서로에게 고마웠던 순간",h("div",{class:"stack"},g)),
@@ -364,7 +390,7 @@ function all(){const Us=D.shared.us||{},us=U.filter(([k])=>Us[k]||pic("shared",k
   one.length>0&&sec("각자 돌아본 한 해",h("div",{class:"stack"},one)),two.length>0&&sec("각자의 문장",h("div",{class:"stack"},two)),
   h("div",{class:"np",style:"margin-top:40px"},h("button",{class:"go",onclick:()=>print()},"PDF로 간직하기"))]}
 let drawn="";
-function draw(){if(user&&ready.shared&&!D.shared.names&&prev.shared.names)put("shared",{names:prev.shared.names},true);const y=scrollY;shown=true;document.documentElement.style.cssText=tint(+YEAR);document.body.className=user&&nm("A")&&me()&&view.p!=="home"?(view.p==="all"?"page":"st"):"";document.querySelector("meta[name=theme-color]").content=document.body.className==="page"?"#fcfcfb":"#ececea";const v=!user?login():!nm("A")?names():!me()?who():view.p==="home"?home():view.p==="all"?all():step();
+function draw(){if(user&&ready.shared&&!D.shared.names&&prev.shared.names)put("shared",{names:prev.shared.names},true);const y=scrollY;shown=true;document.documentElement.style.cssText=tint(+YEAR);document.body.className=user&&nm("A")&&me()&&view.p!=="home"?(view.p==="all"?"page":"st"):"";document.querySelector("meta[name=theme-color]").content=document.body.className==="page"?"#fcfcfb":"#ececea";const v=!user?login():!nm("A")?names():!me()?who():view.p==="home"?home():view.p==="all"?all():view.p==="alb"?albumPage():step();
  const key=view.p+view.i+!!user+YEAR;$("app").replaceChildren(...v.flat(5).filter(x=>x!=null&&x!==false&&x!==0));if(key===drawn){const a=document.querySelector(".ask");if(a)a.classList.add("still")}drawn=key;scrollTo(0,y)}
 onAuthStateChanged(auth,u=>{window.hoegoStarted=true;user=u;shown=false;view={p:"home",i:0};if(u){$("app").replaceChildren(h("p",{},"회고를 불러오는 중이에요."));listen();setTimeout(()=>{if(user&&!shown&&!$("app").querySelector("h1"))$("app").append(h("p",{},"오래 걸리고 있어요. 파이어베이스에 Firestore 데이터베이스가 있는지, 인터넷이 연결됐는지 확인해 주세요."),h("button",{class:"btn2",onclick:()=>location.reload()},"새로고침"))},10000)}else{subs.forEach(f=>f());subs=[];D={A:{},B:{},shared:{}};photos={};draw()}});
 </script>
